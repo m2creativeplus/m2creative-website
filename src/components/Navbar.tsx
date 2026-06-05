@@ -28,8 +28,10 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 bg-black/95 ${
-        scrolled ? "border-b border-m2-border py-4" : "border-b border-white/5 py-6"
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
+        scrolled
+          ? "bg-black/70 backdrop-blur-2xl border-b border-m2-gold/10 shadow-[0_1px_40px_rgba(0,0,0,0.6)] py-4"
+          : "bg-transparent border-b border-white/5 py-6"
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-8 lg:px-12 flex items-center justify-between">
@@ -46,11 +48,14 @@ export default function Navbar() {
              <Link 
                key={link.label} 
                href={link.href}
-               className={`font-accent text-[12px] font-bold uppercase tracking-[0.15em] transition-colors ${
+               className={`relative font-accent text-[12px] font-bold uppercase tracking-[0.15em] transition-colors group ${
                  pathname === link.href ? "text-white" : "text-m2-text-muted hover:text-white"
                }`}
              >
                {link.label}
+               <span className={`absolute -bottom-1 left-0 h-[2px] bg-m2-gold rounded-full transition-all duration-300 ${
+                 pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
+               }`} />
              </Link>
           ))}
           <Link href="/contact">

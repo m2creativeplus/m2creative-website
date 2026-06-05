@@ -86,26 +86,45 @@ body {
 
 /* Gold Glow */
 .glow-gold {
-  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), 0 0 60px rgba(212, 175, 55, 0.05);
-}
-
-.glow-blue {
-  box-shadow: 0 0 20px rgba(30, 58, 95, 0.25), 0 0 60px rgba(30, 58, 95, 0.1);
+  box-shadow: 0 0 30px rgba(255, 212, 0, 0.2), 0 0 80px rgba(255, 212, 0, 0.06);
 }
 
 /* Gradient Text */
 .gradient-text-gold {
-  background: linear-gradient(135deg, #D4AF37, #b5952f);
+  background: linear-gradient(135deg, #FFD400 0%, #D4AF37 50%, #FFD400 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.gradient-text-blue {
-  background: linear-gradient(135deg, #1e3a5f, #2a4b7c);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Premium CTA Button */
+.cta-gold {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(135deg, #FFD400 0%, #E6BF00 50%, #FFD400 100%);
+  background-size: 200% 200%;
+  color: #000;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow:
+    0 4px 15px rgba(255, 212, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.cta-gold:hover {
+  transform: translateY(-3px);
+  background-position: right center;
+  box-shadow:
+    0 12px 40px rgba(255, 212, 0, 0.45),
+    0 4px 12px rgba(0,0,0,0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.cta-gold:active {
+  transform: translateY(-1px);
 }
 
 /* Animated Grid Background */

@@ -26,8 +26,14 @@ export default function Footer() {
 
         {/* Links */}
         <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 mb-16">
-          {["Work", "Services", "Ecosystem", "Intelligence", "Contact"].map((label) => (
-             <Link key={label} href="/" className="text-xs font-heading font-bold uppercase tracking-[4px] text-m2-text-muted hover:text-m2-gold transition-colors">
+          {[
+            { label: "Work", href: "/portfolio" },
+            { label: "Services", href: "/services" },
+            { label: "Ecosystem", href: "/products" },
+            { label: "About", href: "/about" },
+            { label: "Contact", href: "/contact" },
+          ].map(({ label, href }) => (
+             <Link key={label} href={href} className="text-xs font-heading font-bold uppercase tracking-[4px] text-m2-text-muted hover:text-m2-gold transition-colors">
                {label}
              </Link>
           ))}

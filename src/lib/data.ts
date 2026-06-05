@@ -6,13 +6,13 @@ export const siteConfig = {
   tagline: "Architecting the Digital Future of East Africa.",
   description:
     "AI-native digital transformation agency. We build sovereign systems for governments and enterprises across East Africa.",
-  domain: "m2creative.so",
-  email: "info@m2creative.so",
+  domain: "m2creative.agency",
+  email: "mahmoudawaleh@gmail.com",
   location: "Hargeisa, Republic of Somaliland",
   founded: 2020,
   social: {
-    linkedin: "https://linkedin.com/company/m2creative",
-    github: "https://github.com/m2creative",
+    linkedin: "https://linkedin.com/in/mahmoudawaleh",
+    github: "https://github.com/mahmoudawaleh",
     twitter: "https://x.com/m2creative",
     behance: "https://behance.net/m2creative",
   },
@@ -20,8 +20,8 @@ export const siteConfig = {
 
 export const stats = [
   { value: "ISO", label: "Standard Aligned" },
-  { value: "15+", label: "Years of Impact" },
-  { value: "200+", label: "Projects Completed" },
+  { value: "6+", label: "Years of Impact" },
+  { value: "30+", label: "Projects Delivered" },
   { value: "500+", label: "AI Workflows Built" },
 ];
 
@@ -217,7 +217,7 @@ export const caseStudies = [
     title: "CSC Digital Reform",
     client: "Civil Service Commission",
     category: "Institutional Modernization",
-    image: "/images/smart-school-dashboard.png",
+    image: "/images/epd-architecture.png",
     timeline: "2021 – 2023",
     role: "Communications & PR Director",
     pillar: "Modernization",

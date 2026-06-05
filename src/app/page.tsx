@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import MainLayout from "@/components/layout/MainLayout";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
@@ -30,9 +31,13 @@ export default function Home() {
               Institutional Masterpieces
             </Typography>
           </div>
-          <Typography variant="label" className="cursor-pointer hover:text-white transition-colors">
-            Explore All Work ↗
-          </Typography>
+          <Link
+            href="/portfolio"
+            className="font-accent text-[12px] font-bold uppercase tracking-[0.15em] text-m2-text-muted hover:text-m2-gold transition-colors flex items-center gap-2 group"
+          >
+            Explore All Work
+            <span className="group-hover:translate-x-1 transition-transform">↗</span>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -59,14 +64,15 @@ export default function Home() {
 
       {/* Global CTA */}
       <Section className="bg-black text-center py-40 border-t border-white/5 relative overflow-hidden">
-        <div className="absolute inset-0 hero-gradient opacity-10" />
+        <div className="absolute inset-0 hero-gradient opacity-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,212,0,0.04)_0%,transparent_70%)]" />
         <Typography variant="h1" className="text-white mb-10 relative z-10 !leading-[1.1]">
           Ready to <span className="italic text-m2-gold">Sovereignize?</span>
         </Typography>
         <div className="relative z-10">
-          <button className="bg-m2-gold text-black px-12 py-5 font-accent font-black text-sm uppercase tracking-[0.2em] rounded-sm hover:-translate-y-1 hover:shadow-[0_8px_40px_rgba(255,212,0,0.4)] transition-all duration-300">
+          <Link href="/contact" className="cta-gold px-12 py-5 font-accent text-sm">
             Initiate Protocol
-          </button>
+          </Link>
         </div>
       </Section>
     </MainLayout>
