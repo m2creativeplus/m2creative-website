@@ -2,10 +2,10 @@
 *Aligned with EU AI Act Compliance & M2 Core Principles*
 
 ## 1. Workflow Identification
-- **Workflow Name**: m2creative-website (Auto-Generated)
-- **Version/Date**: v1.0 / 2026-05-14
+- **Workflow Name**: m2creative-website
+- **Version/Date**: v2.0 / 2026-08-28
 - **Source**: `/Volumes/MAC DATA/Antigraphity/M2_PROJECTS_HUB/01_ACTIVE_MISSIONS/m2creative-website`
-- **Primary Purpose**: 
+- **Primary Purpose**: Flagship digital presence for M2 Creative & Consulting, deploying a Headless Next.js architecture integrated with a Hostinger-hosted WordPress backend.
 
 ## 2. Trigger Mechanics
 - **Trigger Type**: (e.g., Webhook, Schedule, Trigger Node)
@@ -13,9 +13,8 @@
 
 ## 3. Network & API Blueprint
 - **External APIs Contacted**:
-  - API 1: (Name/URL)
-  - API 2: (Name/URL)
-- **Network Destinations (Geographies)**: (e.g., US East, EU Frankfurt)
+  - WordPress REST API: `https://m2creativeconsultancy.com/wp-json/wp/v2` (for content and contact form integration)
+- **Network Destinations (Geographies)**: Hostinger EU / US East Data Centers
 
 ## 4. AI & Model Specifics
 - **AI Models Used**: (e.g., GPT-4o, Claude 3.5 Sonnet)

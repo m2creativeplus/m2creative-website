@@ -247,18 +247,12 @@ export default function ContactPage() {
                           className="w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all"
                         >
                           <option value="">Select a service</option>
-                          <option value="strategic-architecture">
-                            Strategic Architecture
-                          </option>
-                          <option value="saas-engineering">
-                            SaaS Engineering
-                          </option>
-                          <option value="govtech-advisory">
-                            GovTech Advisory
-                          </option>
-                          <option value="ecosystem-branding">
-                            Ecosystem Branding
-                          </option>
+                          <option value="strategic-consulting">Strategic & Government Consulting</option>
+                          <option value="creative-branding">Creative Solutions & Institutional Branding</option>
+                          <option value="govtech-solutions">GovTech & Digital Solutions</option>
+                          <option value="digital-marketing">B2B/NGO Digital Marketing</option>
+                          <option value="professional-translation">Professional Translation & Localization</option>
+                          <option value="capacity-building">Capacity Building & Workshops</option>
                           <option value="other">Other</option>
                         </select>
                       </div>

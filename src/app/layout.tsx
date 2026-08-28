@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "M2 Creative Plus — Architecting East Africa's Digital Future",
+  metadataBase: new URL("https://m2creative.agency"),
+  title: "M2 Creative & Consulting | Sovereign Institutional Architecture",
   description:
-    "AI-native digital transformation agency. We build sovereign systems for governments and enterprises across East Africa.",
-  keywords: "M2 Creative, digital transformation, Somaliland, GovTech, AI, SaaS, strategic architecture",
+    "We design, build, and deploy AI Workforce Systems, Sovereign Data Lakes, and Governance Technology for institutions across Somaliland and global markets.",
+  keywords: "M2 Creative, digital sovereignty, Somaliland, GovTech, AI, institutional architecture, Guurti, data lakes",
   icons: {
     icon: [
       { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -17,16 +18,43 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   openGraph: {
-    title: "M2 Creative Plus",
-    description: "Architecting the Digital Future of East Africa",
+    title: "M2 Creative & Consulting",
+    description: "Architecting the Digital Sovereignty of Institutions",
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/assets/brand/m2_linkedin_gold_premium_1768684564552.png",
+        width: 1200,
+        height: 630,
+        alt: "M2 Creative Premium Banner",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "M2 Creative Plus",
-    description: "Architecting the Digital Future of East Africa",
+    title: "M2 Creative & Consulting",
+    description: "Architecting the Digital Sovereignty of Institutions",
+    images: ["/assets/brand/m2_twitter_gold_premium_1768685555828.png"],
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "M2 Creative & Consulting",
+  "url": "https://m2creative.com",
+  "logo": "https://m2creative.com/assets/brand/m2_linkedin_gold_premium_1768684564552.png",
+  "founder": {
+    "@type": "Person",
+    "name": "Mahmoud Awaleh"
+  },
+  "description": "Premium AI Consulting, Branding, Software Development, and Strategic Communications for the Republic of Somaliland and global markets.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hargeisa",
+    "addressCountry": "Somaliland"
+  }
 };
 
 export default function RootLayout({
@@ -40,8 +68,12 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body className="antialiased">

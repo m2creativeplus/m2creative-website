@@ -2,79 +2,171 @@
 
 import Link from "next/link";
 import MainLayout from "@/components/layout/MainLayout";
-import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
-import { ProblemSection } from "@/components/ProblemSection";
-import { Section } from "@/components/ui/Section";
-import { Typography } from "@/components/ui/Typography";
-import { Card } from "@/components/ui/Card";
-import { ArrowRight } from "lucide-react";
+import { motion, Variants } from "framer-motion";
+
+const STAGGER_CHILD: Variants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } }
+};
+
+const STAGGER_CONTAINER: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
+  }
+};
 
 export default function Home() {
   return (
     <MainLayout>
-      {/* Hero Section */}
-      <Hero />
+      {/* Background Glow */}
+      <div className="glow-bg" />
 
-      {/* Trust Bar (Marquee) */}
-      <Marquee />
+      {/* Telemetry Hero with Framer Motion */}
+      <section className="pt-32 pb-16 px-8 max-w-7xl mx-auto border-b border-m2-border relative z-10">
+        <motion.div 
+          className="flex flex-col gap-6"
+          variants={STAGGER_CONTAINER}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.div variants={STAGGER_CHILD} className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4">
+            <span className="w-2 h-2 bg-m2-green rounded-full animate-pulse shadow-[0_0_8px_#009639]"></span>
+            SYSTEM ONLINE // M2_SOVEREIGN_CORE // EAST_AFRICA_NODE
+          </motion.div>
+          
+          <motion.h1 variants={STAGGER_CHILD} className="text-sovereign text-5xl md:text-7xl font-bold tracking-tight text-white max-w-4xl drop-shadow-lg">
+            Architecting the Digital Sovereignty of Institutions.
+          </motion.h1>
+          
+          <motion.p variants={STAGGER_CHILD} className="text-m2-text-muted text-lg max-w-2xl font-body mt-4">
+            We design, build, and deploy AI Workforce Systems, Sovereign Data Lakes, and Governance Technology for the Republic of Somaliland and global markets.
+          </motion.p>
+          
+          <motion.div variants={STAGGER_CHILD} className="mt-8 flex gap-4">
+            <Link href="/portfolio" className="bg-m2-gold text-black px-6 py-3 rounded-sm font-mono text-sm uppercase tracking-wide hover:bg-white transition-all shadow-[0_0_15px_rgba(212,175,55,0.3)] hover:shadow-[0_0_25px_rgba(255,255,255,0.4)]">
+              View Canonical Dossier
+            </Link>
+            <Link href="/contact" className="panel-glass text-white px-6 py-3 rounded-sm font-mono text-sm uppercase tracking-wide hover:border-m2-gold transition-colors">
+              Request Strategic Audit
+            </Link>
+          </motion.div>
+        </motion.div>
+      </section>
 
-      {/* Agitation Section */}
-      <ProblemSection />
-
-      {/* Featured Work Teaser */}
-      <Section className="bg-black">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-          <div>
-            <Typography variant="label" className="text-m2-gold">Our Legacy</Typography>
-            <Typography variant="h2" className="text-white">
-              Institutional Masterpieces
-            </Typography>
-          </div>
-          <Link
-            href="/portfolio"
-            className="font-accent text-[12px] font-bold uppercase tracking-[0.15em] text-m2-text-muted hover:text-m2-gold transition-colors flex items-center gap-2 group"
-          >
-            Explore All Work
-            <span className="group-hover:translate-x-1 transition-transform">↗</span>
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {[
-            { title: "SNPA Modernization", category: "Audit & Strategy", img: "snpa" },
-            { title: "Guurti Legislative Portal", category: "GovTech", img: "guurti" }
-          ].map((project, i) => (
-            <Card key={i} className="aspect-[4/3] group relative overflow-hidden bg-[#0a0a0a]">
-               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent z-10" />
-               <div className="absolute inset-0 grid-bg opacity-10 group-hover:scale-110 transition-transform duration-1000" />
-               
-               <div className="absolute top-8 right-8 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center text-white group-hover:bg-m2-gold group-hover:text-black transition-all group-hover:rotate-45 z-20">
-                 <ArrowRight size={20} />
-               </div>
-
-               <div className="absolute bottom-10 left-10 z-20">
-                 <Typography variant="tiny" className="mb-2">{project.category}</Typography>
-                 <Typography variant="h3" className="text-white !text-3xl">{project.title}</Typography>
-               </div>
-            </Card>
+      {/* Infinite Trust Marquee (Stripe/Enterprise Style) */}
+      <section className="py-6 border-b border-m2-border bg-m2-void overflow-hidden flex whitespace-nowrap relative z-10">
+        <motion.div 
+          className="flex gap-16 items-center font-mono text-xs text-m2-text-muted uppercase tracking-widest"
+          animate={{ x: [0, -1035] }}
+          transition={{ repeat: Infinity, ease: "linear", duration: 20 }}
+        >
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="flex gap-16 items-center">
+              <span>TRUSTED BY INSTITUTIONS</span>
+              <span className="text-m2-gold">✦</span>
+              <span>HOUSE OF ELDERS (GUURTI)</span>
+              <span className="text-m2-gold">✦</span>
+              <span>SOMALILAND NATIONAL PORTAL</span>
+              <span className="text-m2-gold">✦</span>
+              <span>ENERGY BRIDGE NETWORKS</span>
+              <span className="text-m2-gold">✦</span>
+              <span>QUIKPAY EXCHANGE</span>
+              <span className="text-m2-gold">✦</span>
+            </div>
           ))}
-        </div>
-      </Section>
+        </motion.div>
+      </section>
 
-      {/* Global CTA */}
-      <Section className="bg-black text-center py-40 border-t border-white/5 relative overflow-hidden">
-        <div className="absolute inset-0 hero-gradient opacity-20" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,212,0,0.04)_0%,transparent_70%)]" />
-        <Typography variant="h1" className="text-white mb-10 relative z-10 !leading-[1.1]">
-          Ready to <span className="italic text-m2-gold">Sovereignize?</span>
-        </Typography>
-        <div className="relative z-10">
-          <Link href="/contact" className="cta-gold px-12 py-5 font-accent text-sm">
-            Initiate Protocol
-          </Link>
+      {/* Proof-Based Narrative / Capabilities */}
+      <section className="py-24 px-8 max-w-7xl mx-auto border-b border-m2-border relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-16"
+        >
+          <h3 className="font-mono text-m2-gold text-sm mb-4">00 // OPERATIONAL DOCTRINE</h3>
+          <h2 className="text-3xl md:text-4xl font-bold text-white font-heading max-w-3xl">
+            We do not sell theoretical roadmaps. We engineer deployed reality.
+          </h2>
+        </motion.div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <h4 className="text-xl font-bold text-white mb-2">The M2 Advantage</h4>
+            <p className="text-m2-text-muted text-sm leading-relaxed mb-6">
+              Most consultancies deliver 50-page PDFs. We deliver working code, automated intelligence platforms, and sovereign data architectures. We multiply organizational productivity by 10-50x using highly specialized, AI-native workflows.
+            </p>
+          </motion.div>
+          <div className="grid grid-cols-2 gap-6 font-mono text-xs text-m2-text-muted">
+            {["Government Digital Transformation", "AI Content Intelligence Platforms", "Sovereign Data Archiving", "High-Density Operational SaaS"].map((item, idx) => (
+              <motion.div 
+                key={item}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.1 * idx }}
+                className="panel-glass p-4 group hover:border-m2-gold transition-colors cursor-default"
+              >
+                <span className="text-m2-gold block mb-2 group-hover:animate-pulse">++</span>
+                {item}
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </Section>
+      </section>
+
+      {/* 3-Column Architecture Grid (Glassmorphism & Hover States) */}
+      <section className="py-24 px-8 max-w-7xl mx-auto relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Strategy */}
+          <motion.div 
+            whileHover={{ y: -5 }}
+            className="panel-glass p-10 relative group transition-all duration-300 hover:shadow-[0_8px_30px_rgba(212,175,55,0.15)]"
+          >
+            <div className="absolute top-0 left-0 w-full h-1 bg-transparent group-hover:bg-m2-gold transition-colors" />
+            <h3 className="font-mono text-m2-gold text-sm mb-4">01 // STRATEGY</h3>
+            <h2 className="text-2xl font-bold text-white mb-4 font-heading group-hover:text-m2-gold transition-colors">Strategic & Government Consulting</h2>
+            <p className="text-m2-text-muted text-sm leading-relaxed font-body">
+              Providing policy-level advisory to Ministries and Parastatals, guiding agencies toward ISO compliance, and designing localized operational strategies.
+            </p>
+          </motion.div>
+          
+          {/* Creative */}
+          <motion.div 
+            whileHover={{ y: -5 }}
+            className="panel-glass p-10 relative group transition-all duration-300 hover:shadow-[0_8px_30px_rgba(212,175,55,0.15)]"
+          >
+            <div className="absolute top-0 left-0 w-full h-1 bg-transparent group-hover:bg-m2-gold transition-colors" />
+            <h3 className="font-mono text-m2-gold text-sm mb-4">02 // CREATIVE</h3>
+            <h2 className="text-2xl font-bold text-white mb-4 font-heading group-hover:text-m2-gold transition-colors">Institutional Branding & Design</h2>
+            <p className="text-m2-text-muted text-sm leading-relaxed font-body">
+              Transforming complex policies into executive visual reports, and establishing unified, secure visual identity systems that project authority and trust.
+            </p>
+          </motion.div>
+
+          {/* GovTech */}
+          <motion.div 
+            whileHover={{ y: -5 }}
+            className="panel-glass p-10 relative group transition-all duration-300 hover:shadow-[0_8px_30px_rgba(212,175,55,0.15)]"
+          >
+            <div className="absolute top-0 left-0 w-full h-1 bg-transparent group-hover:bg-m2-gold transition-colors" />
+            <h3 className="font-mono text-m2-gold text-sm mb-4">03 // GOVTECH</h3>
+            <h2 className="text-2xl font-bold text-white mb-4 font-heading group-hover:text-m2-gold transition-colors">GovTech & Digital Infrastructure</h2>
+            <p className="text-m2-text-muted text-sm leading-relaxed font-body">
+              Engineering core transaction systems and high-density operational SaaS, including secure portals and AI-driven data intelligence workflows.
+            </p>
+          </motion.div>
+        </div>
+      </section>
     </MainLayout>
   );
 }

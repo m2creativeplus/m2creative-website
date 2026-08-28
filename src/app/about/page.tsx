@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import {
   Building2,
@@ -8,235 +7,146 @@ import {
   Palette,
   Zap,
   GraduationCap,
-  Award,
-  Globe,
-  Users,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import MainLayout from "@/components/layout/MainLayout";
 import { founder, siteConfig } from "@/lib/data";
 
 const pillarIcons: Record<string, React.ReactNode> = {
-  Building2: <Building2 size={28} />,
-  Shield: <Shield size={28} />,
-  Palette: <Palette size={28} />,
-  Zap: <Zap size={28} />,
-  GraduationCap: <GraduationCap size={28} />,
+  Building2: <Building2 size={24} />,
+  Shield: <Shield size={24} />,
+  Palette: <Palette size={24} />,
+  Zap: <Zap size={24} />,
+  GraduationCap: <GraduationCap size={24} />,
 };
 
 export default function AboutPage() {
   return (
-    <>
-      <Navbar />
-      <main className="pt-[72px]">
-        {/* Hero */}
-        <section className="py-24 lg:py-32 relative overflow-hidden">
-          <div className="absolute inset-0 grid-bg opacity-30" />
-          <div className="absolute top-20 right-0 w-[500px] h-[500px] bg-m2-blue/10 rounded-full blur-[128px]" />
-          <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <p className="text-xs font-semibold uppercase tracking-[4px] text-m2-gold mb-4">
-                About Us
-              </p>
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-m2-text mb-6">
-                The <span className="gradient-text-gold">Sovereign Architect</span>
-              </h1>
-              <p className="text-lg text-m2-text-muted max-w-2xl leading-relaxed">
-                {siteConfig.name} is an institutional-grade digital agency based
-                in Hargeisa, Republic of Somaliland. We design and build the
-                visual systems, digital platforms, and strategic communications
-                that sovereign institutions need to operate at an international
-                standard.
-              </p>
-            </motion.div>
+    <MainLayout>
+      <main>
+        {/* Agency Header Section */}
+        <section className="py-20 px-8 border-b border-m2-border max-w-7xl mx-auto">
+          <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-6">
+            <span className="w-2 h-2 bg-m2-green rounded-full animate-pulse"></span>
+            CORPORATE INTELLIGENCE // DIGITAL AGENCY
           </div>
+          <h1 className="font-heading text-4xl sm:text-6xl font-bold text-white mb-6">
+            M2 Creative & Consulting
+          </h1>
+          <p className="text-m2-text-muted text-lg max-w-2xl font-body">
+            {siteConfig.name} is an institutional-grade digital agency based
+            in Hargeisa, Republic of Somaliland. We design and build the
+            visual systems, digital platforms, and strategic communications
+            that sovereign institutions need to operate at an international
+            standard.
+          </p>
         </section>
 
-        {/* Story */}
-        <section className="py-16 lg:py-24 bg-m2-void-light/30">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-xs font-semibold uppercase tracking-[4px] text-m2-gold mb-4">
-                  Our Story
-                </p>
-                <h2 className="font-heading text-3xl font-bold text-m2-text mb-6">
-                  15 Years Building Somaliland&apos;s Digital Future
-                </h2>
-                <div className="space-y-4 text-m2-text-muted leading-relaxed">
-                  <p>
-                    M2 Creative Plus was founded with a singular
-                    conviction: that technology should serve sovereignty. In a
-                    world where nations outsource their most critical digital
-                    infrastructure, we chose to build it locally.
-                  </p>
-                  <p>
-                    From designing Somaliland&apos;s National ID Card — the document
-                    every citizen carries as proof of identity — to architecting
-                    the comprehensive modernization framework for the National Printing
-                    Agency, our work has always been about more than code.
-                  </p>
-                  <p>
-                    We don&apos;t provide services. We build{" "}
-                    <span className="text-m2-gold font-semibold">
-                      sovereign systems
-                    </span>{" "}
-                    that last generations.
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="glass p-8"
-              >
-                <div className="grid grid-cols-2 gap-6">
-                  {[
-                    { icon: <Award size={24} />, value: "ISO", label: "Standard Aligned" },
-                    { icon: <Globe size={24} />, value: "15+", label: "Years of Impact" },
-                    { icon: <Users size={24} />, value: "200+", label: "Projects Delivered" },
-                    { icon: <Building2 size={24} />, value: "5+", label: "Government Partners" },
-                  ].map((item) => (
-                    <div key={item.label} className="text-center">
-                      <div className="text-m2-gold mb-2 flex justify-center">{item.icon}</div>
-                      <p className="font-heading text-2xl font-bold text-m2-gold">{item.value}</p>
-                      <p className="text-xs text-m2-text-muted mt-1">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* Founder */}
-        <section className="py-16 lg:py-24">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[4px] text-m2-gold mb-4">
-                Founder
-              </p>
-              <h2 className="font-heading text-3xl font-bold text-m2-text">
-                {founder.name}
-              </h2>
-              <p className="text-m2-text-muted italic mt-1">
-                ({founder.nameSomali})
-              </p>
-              <p className="text-m2-blue font-medium mt-2">{founder.title}</p>
-            </motion.div>
-
-            {/* Founder Portrait */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="flex justify-center mb-12"
-            >
-              <div className="relative w-48 h-48 rounded-full overflow-hidden border-4 border-m2-gold/30 shadow-xl shadow-m2-gold/10">
-                <Image
-                  src="/images/founder-portrait.png"
-                  alt="Eng. Mahmoud Mohamed Awaleh"
-                  fill
-                  className="object-cover object-top"
-                />
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="glass p-8 lg:p-12 mb-12"
-            >
-              <p className="text-m2-text-muted leading-relaxed text-lg text-center max-w-3xl mx-auto">
-                {founder.bio}
-              </p>
-            </motion.div>
-
-            {/* Achievements */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-16"
-            >
-              <h3 className="font-heading text-xl font-semibold text-m2-text text-center mb-8">
-                Key Achievements
+        {/* Agency Story Section */}
+        <section className="py-16 px-8 max-w-7xl mx-auto border-b border-m2-border">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-m2-border">
+            <div className="p-10 panel-solid border-b lg:border-b-0 lg:border-r border-m2-border relative">
+              <h3 className="font-mono text-m2-gold text-sm mb-4 border-b border-m2-border pb-2 inline-block">
+                01 // OPERATIONAL DOCTRINE
               </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {founder.achievements.map((achievement) => (
-                  <div
-                    key={achievement}
-                    className="glass-subtle p-4 flex items-start gap-3"
-                  >
-                    <div className="w-2 h-2 rounded-full bg-m2-gold mt-2 shrink-0" />
-                    <p className="text-sm text-m2-text-muted">{achievement}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Strategic Pillars */}
-        <section className="py-16 lg:py-24 bg-m2-void-light/30">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-12"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[4px] text-m2-gold mb-4">
-                Our Framework
-              </p>
-              <h2 className="font-heading text-3xl font-bold text-m2-text">
-                The 5 Strategic Pillars
+              <h2 className="text-2xl font-bold text-white mb-6 font-heading">
+                Building Somaliland&apos;s Digital Future
               </h2>
-              <div className="mt-6 w-12 h-0.5 bg-m2-gold mx-auto rounded-full" />
-            </motion.div>
+              <div className="space-y-4 text-m2-text-muted leading-relaxed font-body text-sm">
+                <p>
+                  M2 Creative & Consulting operates with a singular
+                  conviction: that technology should serve sovereignty. In a
+                  world where nations outsource their most critical digital
+                  infrastructure, we execute locally.
+                </p>
+                <p>
+                  As an executing agency, we partner with government entities, international organizations, and private enterprises to deploy automated intelligence platforms and high-density SaaS products.
+                </p>
+                <p className="border-l-2 border-m2-gold pl-4 text-white italic">
+                  We don&apos;t just provide services. We build sovereign systems that last generations.
+                </p>
+              </div>
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {founder.pillars.map((pillar, i) => (
-                <motion.div
-                  key={pillar.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className={`glass p-6 ${i === 4 ? "sm:col-span-2 lg:col-span-1" : ""}`}
-                >
-                  <div className="text-m2-gold mb-4">
-                    {pillarIcons[pillar.icon]}
-                  </div>
-                  <h3 className="font-heading text-lg font-semibold text-m2-text mb-2">
-                    {pillar.title}
-                  </h3>
-                  <p className="text-sm text-m2-text-muted leading-relaxed">
-                    {pillar.description}
-                  </p>
-                </motion.div>
+            <div className="p-10 panel-solid grid grid-cols-2 gap-8 items-center bg-m2-void">
+              {[
+                { value: "ISO", label: "Standard Aligned" },
+                { value: "10x", label: "Productivity Multiplier" },
+                { value: "SaaS", label: "Infrastructure Deployed" },
+                { value: "5+", label: "Gov Nodes" },
+              ].map((item, index) => (
+                <div key={item.label} className={`text-center ${index < 2 ? 'border-b border-m2-border pb-8' : 'pt-2'}`}>
+                  <p className="font-mono text-3xl font-bold text-m2-gold mb-1">{item.value}</p>
+                  <p className="font-mono text-[9px] text-m2-text-muted uppercase tracking-widest">{item.label}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
+
+        {/* Founder Data Object (Explicitly Separated Entity) */}
+        <section className="py-24 px-8 max-w-7xl mx-auto border-b border-m2-border bg-[#050505]">
+          <div className="mb-12">
+            <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-2">
+              <span className="w-2 h-2 bg-m2-gold rounded-full"></span>
+              INDEPENDENT STRATEGIC CONSULTANT
+            </div>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold text-white">
+              The Sovereign Architect
+            </h2>
+            <p className="text-m2-text-muted text-sm mt-4 max-w-2xl">
+              While M2 Creative & Consulting serves as the executing agency, strategic advisory and governance architecture are spearheaded by its founder operating as an independent consultant.
+            </p>
+          </div>
+
+          <div className="panel-solid border border-m2-border p-0 flex flex-col md:flex-row relative bg-[#0a0a0a]">
+            <div className="md:w-1/3 shrink-0 border-b md:border-b-0 md:border-r border-m2-border relative h-64 md:h-auto overflow-hidden">
+              <div className="absolute inset-0 bg-m2-void/50 z-10" />
+              <div className="absolute inset-0 border-[4px] border-m2-gold/20 z-20 m-4 mix-blend-overlay pointer-events-none" />
+              <Image
+                src="/images/founder-portrait.png"
+                alt="Eng. Mahmoud Mohamed Awaleh"
+                fill
+                className="object-cover object-top opacity-80 mix-blend-luminosity hover:mix-blend-normal hover:opacity-100 transition-all duration-700"
+              />
+              <div className="absolute bottom-4 left-4 z-30">
+                <div className="font-mono text-[9px] text-m2-gold uppercase tracking-widest bg-black/80 px-2 py-1 inline-block mb-1">
+                  ID: MAHMOUD_AWALEH
+                </div>
+              </div>
+            </div>
+            <div className="flex-1 p-10 lg:p-12">
+              <div className="mb-8">
+                <p className="font-mono text-[10px] text-m2-gold uppercase tracking-widest mb-2">
+                  // LEAD ARCHITECT DATA
+                </p>
+                <h2 className="font-heading text-3xl font-bold text-white mb-1">
+                  {founder.name}
+                </h2>
+                <p className="font-mono text-xs text-m2-text-muted mb-4 border-l border-m2-border pl-3">
+                  {founder.title} · {founder.nameSomali}
+                </p>
+                <p className="text-sm text-m2-text-muted leading-relaxed font-body">
+                  {founder.bio}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-mono text-[10px] text-white uppercase tracking-widest mb-4 border-b border-m2-border pb-2 inline-block">
+                  VERIFIED ATTAINMENTS
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {founder.achievements.map((achievement) => (
+                    <div key={achievement} className="flex items-start gap-2">
+                      <span className="font-mono text-m2-gold mt-0.5">[{'>'}]</span>
+                      <p className="text-sm text-m2-text-muted font-body">{achievement}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-      <Footer />
-    </>
+    </MainLayout>
   );
 }

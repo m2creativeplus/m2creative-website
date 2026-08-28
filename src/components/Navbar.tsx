@@ -9,10 +9,10 @@ import { Typography } from "@/components/ui/Typography";
 import { Button } from "@/components/ui/Button";
 
 const navLinks = [
-  { label: "Our Agency", href: "/about" },
-  { label: "Our Services", href: "/services" },
-  { label: "Our Ecosystem", href: "/products" },
-  { label: "Our Work", href: "/portfolio" },
+  { label: "Governance", href: "/about" },
+  { label: "Intelligence", href: "/services" },
+  { label: "Infrastructure", href: "/products" },
+  { label: "Dossier", href: "/portfolio" },
 ];
 
 export default function Navbar() {
@@ -37,8 +37,8 @@ export default function Navbar() {
       <div className="max-w-[1440px] mx-auto px-8 lg:px-12 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center group">
-          <span className="font-accent text-xl sm:text-2xl font-extrabold tracking-[0.15em] text-white">
-            M2 CREATIVE<span className="text-m2-gold">+</span>
+          <span className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-white">
+            M2_CREATIVE<span className="text-m2-gold">::</span>
           </span>
         </Link>
 
@@ -48,20 +48,15 @@ export default function Navbar() {
              <Link 
                key={link.label} 
                href={link.href}
-               className={`relative font-accent text-[12px] font-bold uppercase tracking-[0.15em] transition-colors group ${
-                 pathname === link.href ? "text-white" : "text-m2-text-muted hover:text-white"
+               className={`relative font-mono text-[11px] font-bold uppercase tracking-widest transition-colors group ${
+                 pathname === link.href ? "text-m2-gold" : "text-m2-text-muted hover:text-white"
                }`}
              >
                {link.label}
-               <span className={`absolute -bottom-1 left-0 h-[2px] bg-m2-gold rounded-full transition-all duration-300 ${
-                 pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
-               }`} />
              </Link>
           ))}
-          <Link href="/contact">
-            <Button variant="primary" size="sm" className="ml-4">
-              Let&apos;s Talk!
-            </Button>
+          <Link href="/contact" className="button-outline ml-4">
+            INITIATE
           </Link>
         </div>
 
@@ -88,13 +83,13 @@ export default function Navbar() {
                 key={link.label} 
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-3xl font-heading font-black text-white hover:text-m2-gold transition-colors"
+                className="text-2xl font-mono uppercase tracking-widest font-bold text-white hover:text-m2-gold transition-colors"
               >
                 {link.label}
               </Link>
             ))}
-            <Link href="/contact" onClick={() => setIsOpen(false)}>
-              <Button size="lg" className="w-full">Let&apos;s Talk!</Button>
+            <Link href="/contact" onClick={() => setIsOpen(false)} className="button-primary text-center">
+              INITIATE PROTOCOL
             </Link>
           </motion.div>
         )}

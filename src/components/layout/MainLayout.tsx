@@ -11,7 +11,7 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children }: MainLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-m2-void selection:bg-m2-gold/30 selection:text-m2-text">
+    <div className="min-h-screen flex flex-col selection:bg-m2-gold/30 selection:text-m2-white">
       {/* Sacred Header */}
       <Navbar />
 
@@ -31,13 +31,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
       {/* Sacred Footer */}
       <Footer />
-
-      {/* Background Fixed Elements */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[#050505]" />
-        <div className="absolute inset-0 grid-bg opacity-[0.03]" />
-        <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-b from-m2-gold/5 via-transparent to-transparent opacity-30" />
-      </div>
     </div>
   );
 }

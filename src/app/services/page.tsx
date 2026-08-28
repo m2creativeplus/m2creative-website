@@ -1,205 +1,182 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Building2,
   Code2,
   Landmark,
   Palette,
-  ArrowRight,
   CheckCircle2,
   Sparkles,
   Rocket,
   MessageSquare,
+  Zap,
 } from "lucide-react";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import MainLayout from "@/components/layout/MainLayout";
 import { services } from "@/lib/data";
 
 const iconMap: Record<string, React.ReactNode> = {
-  Building2: <Building2 size={40} />,
-  Code2: <Code2 size={40} />,
-  Landmark: <Landmark size={40} />,
-  Palette: <Palette size={40} />,
+  Building2: <Building2 size={32} />,
+  Code2: <Code2 size={32} />,
+  Landmark: <Landmark size={32} />,
+  Palette: <Palette size={32} />,
+  Sparkles: <Sparkles size={32} />,
+  Zap: <Zap size={32} />,
+  MessageSquare: <MessageSquare size={32} />,
 };
 
 const processSteps = [
   {
     icon: <MessageSquare size={24} />,
-    title: "Consult",
+    title: "CONSULT_NODE",
     description: "Deep-dive discovery session to understand your institutional DNA.",
   },
   {
     icon: <Sparkles size={24} />,
-    title: "Architect",
+    title: "ARCHITECT_NODE",
     description: "Blueprint the sovereign system with precision engineering.",
   },
   {
     icon: <Code2 size={24} />,
-    title: "Build",
+    title: "BUILD_NODE",
     description: "Full-stack implementation with AI-native methodologies.",
   },
   {
     icon: <Rocket size={24} />,
-    title: "Launch",
+    title: "LAUNCH_NODE",
     description: "Deploy, train, and hand over the keys to your digital sovereignty.",
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <>
-      <Navbar />
-      <main className="pt-[72px]">
-        {/* Hero */}
-        <section className="py-24 lg:py-32 relative overflow-hidden">
-          <div className="absolute inset-0 grid-bg opacity-30" />
-          <div className="absolute top-20 left-0 w-[400px] h-[400px] bg-m2-gold/5 rounded-full blur-[128px]" />
-          <div className="relative z-10 max-w-5xl mx-auto px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-            >
-              <p className="text-xs font-semibold uppercase tracking-[4px] text-m2-gold mb-4">
-                What We Build
-              </p>
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-m2-text mb-6">
-                Digital Sovereignty{" "}
-                <span className="gradient-text-gold">Systems</span>
-              </h1>
-              <p className="text-lg text-m2-text-muted max-w-2xl leading-relaxed">
-                We don&apos;t provide services — we build systems that empower nations
-                and enterprises to own their digital future.
-              </p>
-            </motion.div>
+    <MainLayout>
+      <main>
+        {/* Header Section */}
+        <section className="py-20 px-8 border-b border-m2-border max-w-7xl mx-auto">
+          <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-6">
+            <span className="w-2 h-2 bg-m2-green rounded-full animate-pulse"></span>
+            SYSTEM ARCHITECTURE & INTELLIGENCE LAB
           </div>
+          <h1 className="font-heading text-4xl sm:text-6xl font-bold text-white mb-6">
+            Digital Sovereignty Systems
+          </h1>
+          <p className="text-m2-text-muted text-lg max-w-2xl font-body">
+            We don&apos;t provide services — we build systems that empower nations
+            and enterprises to own their digital future.
+          </p>
         </section>
 
-        {/* Service Cards */}
-        <section className="py-16 lg:py-24">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8 space-y-8">
+        {/* Services Grid */}
+        <section className="py-16 px-8 max-w-7xl mx-auto">
+          <div className="space-y-12">
             {services.map((service, i) => (
-              <motion.div
+              <div
                 key={service.id}
                 id={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="glass p-8 lg:p-12 border-l-4 border-l-m2-gold/30 hover:border-l-m2-gold transition-colors"
+                className="panel-solid border border-m2-border flex flex-col lg:flex-row relative group"
               >
-                <div className="flex flex-col lg:flex-row gap-8">
-                  <div className="flex-1">
-                    <div className="text-m2-gold mb-4">{iconMap[service.icon]}</div>
-                    <h2 className="font-heading text-2xl lg:text-3xl font-bold text-m2-text mb-3">
-                      {service.title}
-                    </h2>
-                    <p className="text-m2-text-muted leading-relaxed mb-6">
-                      {service.description}
-                    </p>
-                    <ul className="space-y-3">
-                      {service.features.map((feature) => (
-                        <li key={feature} className="flex items-start gap-3">
-                          <CheckCircle2 size={18} className="text-m2-gold shrink-0 mt-0.5" />
-                          <span className="text-sm text-m2-text-muted">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+                <div className="absolute top-0 left-0 w-1 h-full bg-transparent group-hover:bg-m2-gold transition-colors" />
+                
+                {/* Left Telemetry */}
+                <div className="lg:w-[280px] shrink-0 border-b lg:border-b-0 lg:border-r border-m2-border p-8 bg-m2-void">
+                  <div className="text-m2-gold mb-6 border border-m2-border inline-flex p-3">
+                    {iconMap[service.icon]}
                   </div>
-                  <div className="lg:w-64 shrink-0">
-                    <div className="glass-subtle p-6 text-center">
-                      <p className="text-xs text-m2-text-muted uppercase tracking-wider mb-2">
-                        Investment
-                      </p>
-                      <p className="font-heading text-2xl font-bold text-m2-gold mb-3">
-                        {service.price}
-                      </p>
-                      <p className="text-xs text-m2-text-muted mb-4">
-                        Flagship: {service.flagship}
-                      </p>
-                      <Link
-                        href="/contact"
-                        className="block w-full py-3 bg-m2-gold text-m2-void text-sm font-semibold rounded-lg hover:bg-m2-gold-dark transition-colors"
-                      >
-                        Get Started
-                      </Link>
-                    </div>
+                  <p className="font-mono text-[10px] text-m2-gold uppercase tracking-widest mb-2">
+                    // DEPLOYMENT MODEL
+                  </p>
+                  <p className="font-mono text-xs text-m2-text-muted">
+                    {service.price}
+                  </p>
+                  <p className="font-mono text-[10px] text-white uppercase tracking-widest mt-6 border-b border-m2-border pb-2 inline-block">
+                    FLAGSHIP INSTANCE
+                  </p>
+                  <p className="font-mono text-xs text-m2-text-muted mt-2">
+                    {service.flagship}
+                  </p>
+                </div>
+
+                {/* Right Architecture Column */}
+                <div className="flex-1 p-8 lg:p-12">
+                  <h2 className="font-heading text-2xl font-bold text-white mb-4">
+                    {service.title}
+                  </h2>
+                  <p className="text-m2-text-muted leading-relaxed font-body mb-8 max-w-2xl">
+                    {service.description}
+                  </p>
+                  
+                  <h3 className="font-mono text-[10px] text-white uppercase tracking-widest mb-4">
+                    CORE CAPABILITIES
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {service.features.map((feature) => (
+                      <div key={feature} className="flex items-start gap-3">
+                        <span className="font-mono text-m2-gold mt-0.5">[{'>'}]</span>
+                        <p className="text-sm text-m2-text-muted font-body">{feature}</p>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <div className="mt-8 pt-8 border-t border-m2-border">
+                    <Link href="/contact" className="font-mono text-xs text-m2-gold hover:text-white uppercase tracking-widest flex items-center gap-2">
+                      INITIATE PROTOCOL <span className="text-[10px]">↗</span>
+                    </Link>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* Process */}
-        <section className="py-16 lg:py-24 bg-m2-void-light/30">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-center mb-16"
-            >
-              <p className="text-xs font-semibold uppercase tracking-[4px] text-m2-gold mb-4">
-                Our Process
-              </p>
-              <h2 className="font-heading text-3xl font-bold text-m2-text">
-                From Vision to Sovereignty
-              </h2>
-              <div className="mt-6 w-12 h-0.5 bg-m2-gold mx-auto rounded-full" />
-            </motion.div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {processSteps.map((step, i) => (
-                <motion.div
-                  key={step.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                  className="glass p-6 text-center relative"
-                >
-                  <div className="absolute -top-3 left-6 w-6 h-6 bg-m2-gold text-m2-void text-xs font-bold rounded-full flex items-center justify-center">
-                    {i + 1}
-                  </div>
-                  <div className="text-m2-gold mb-4 flex justify-center">{step.icon}</div>
-                  <h3 className="font-heading text-lg font-semibold text-m2-text mb-2">
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-m2-text-muted">{step.description}</p>
-                </motion.div>
-              ))}
-            </div>
+        {/* Process Architecture */}
+        <section className="py-16 px-8 max-w-7xl mx-auto border-t border-m2-border">
+          <div className="mb-12">
+            <h2 className="font-heading text-2xl font-bold text-white">
+              From Vision to Sovereignty
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border border-m2-border">
+            {processSteps.map((step, i) => (
+              <div
+                key={step.title}
+                className={`panel-solid p-8 relative border-b sm:border-b-0 ${
+                  i < processSteps.length - 1 ? "sm:border-r" : ""
+                } border-m2-border`}
+              >
+                <div className="font-mono text-[10px] text-m2-gold uppercase tracking-widest bg-m2-void border border-m2-border px-2 py-1 inline-block mb-6">
+                  SEQ_{i + 1}
+                </div>
+                <div className="text-white mb-4">{step.icon}</div>
+                <h3 className="font-heading text-lg font-bold text-white mb-3">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-m2-text-muted font-body leading-relaxed">
+                  {step.description}
+                </p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-24 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_50%,rgba(255,212,0,0.04)_0%,transparent_70%)]" />
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative z-10 max-w-3xl mx-auto px-6 text-center"
-          >
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-m2-text mb-6">
-              Ready to Transform Your Institution?
+        {/* Global Dispatch */}
+        <section className="py-24 border-t border-m2-border bg-m2-void">
+          <div className="max-w-3xl mx-auto px-6 text-center">
+            <div className="font-mono text-xs text-m2-gold uppercase tracking-widest mb-6">
+              SYSTEM REQUIREMENTS GATHERING
+            </div>
+            <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white mb-6">
+              Ready to Architect Your Institution?
             </h2>
-            <p className="text-m2-text-muted mb-8">
-              Tell us about your challenge. We&apos;ll architect the solution.
+            <p className="text-m2-text-muted mb-10 font-body">
+              Tell us about your challenge. We&apos;ll engineer the solution.
             </p>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 px-10 py-5 bg-m2-gold text-m2-void font-bold text-lg rounded-xl hover:bg-m2-gold-dark transition-all hover:shadow-xl hover:shadow-m2-gold/20"
-            >
-              Start a Conversation
-              <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+            <Link href="/contact" className="button-primary">
+              INITIATE SECURE COMMS
             </Link>
-          </motion.div>
+          </div>
         </section>
       </main>
-      <Footer />
-    </>
+    </MainLayout>
   );
 }

@@ -27,64 +27,94 @@ export const stats = [
 
 export const services = [
   {
-    id: "strategic-architecture",
-    title: "Strategic Architecture",
+    id: "strategic-consulting",
+    title: "Strategic & Government Consulting",
     description:
-      "End-to-end institutional modernization. We transform government agencies and corporations into high-efficiency digital powerhouses.",
-    price: "Enterprise Scale",
+      "Policy-level advisory for Ministries and Parastatals. We guide agencies toward ISO 9001/14298 certification frameworks and design localized operational strategies.",
+    price: "Institutional Advisory",
     icon: "Building2",
     features: [
-      "Institutional transformation frameworks",
-      "Operational efficiency audits",
-      "ISO alignment roadmaps",
-      "Digital infrastructure blueprints",
+      "ISO Modernization & Compliance",
+      "Tender & Procurement Analytics",
+      "Business & Communication Strategy",
+      "Operational SOP Design",
     ],
-    flagship: "SNPA Modernization Framework",
+    flagship: "Government Advisory",
   },
   {
-    id: "saas-engineering",
-    title: "SaaS Product Engineering",
+    id: "creative-branding",
+    title: "Creative Solutions & Institutional Branding",
     description:
-      "Full-stack application architecture with localized AI integration. From blueprint to production deployment.",
-    price: "Custom Build",
-    icon: "Code2",
-    features: [
-      "Next.js / React full-stack development",
-      "Custom AI model integration",
-      "Multi-tenant SaaS architecture",
-      "Real-time data pipelines",
-    ],
-    flagship: "MASS VWMS, Kaltirsi Calendar",
-  },
-  {
-    id: "govtech-advisory",
-    title: "GovTech Advisory",
-    description:
-      "Strategic frameworks for parliamentary diplomacy, legislative modernization, and sovereign digital infrastructure.",
-    price: "Retainer & Project",
-    icon: "Landmark",
-    features: [
-      "Parliamentary digital platforms",
-      "Diplomatic communication systems",
-      "E-governance portals",
-      "Legislative archive systems",
-    ],
-    flagship: "Guurti PGEU Diplomatic Engine",
-  },
-  {
-    id: "ecosystem-branding",
-    title: "Ecosystem Branding",
-    description:
-      "High-moat brand systems aligned with ISO standards. National branding, security printing, and cultural asset design.",
-    price: "Comprehensive Systems",
+      "Design is Policy. We transform complex legislation into 20-page executive visual reports and establish unified visual identity systems that project authority and trust.",
+    price: "The Ministry Starter Pack",
     icon: "Palette",
     features: [
-      "Complete brand architecture (40+ page systems)",
-      "Security document design (ICAO/ISO)",
-      "Cultural heritage digitization",
-      "Multi-platform identity systems",
+      "Brand Identity Systems",
+      "The Policy Visualizer",
+      "Security & Print Design",
+      "Strategic Document Formatting",
     ],
-    flagship: "National ID & Visa System",
+    flagship: "Visual Sovereignty",
+  },
+  {
+    id: "govtech-solutions",
+    title: "GovTech & Digital Solutions",
+    description:
+      "We build scalable digital infrastructure. From custom tracking dashboards to government portals, we deploy AI and cloud databases for rapid data intelligence.",
+    price: "GovTech Portal License",
+    icon: "Code2",
+    features: [
+      "SaaS Platform Development",
+      "Government Next.js Portals",
+      "AI Workflow Automation",
+      "High-Density Databases",
+    ],
+    flagship: "Sovereign SaaS",
+  },
+  {
+    id: "digital-marketing",
+    title: "B2B/NGO Digital Marketing",
+    description:
+      "Behavioral change campaigns and strategic presence. Ensuring local businesses capture international search traffic and delivering turnkey sponsorship kits.",
+    price: "Campaign Architecture",
+    icon: "Sparkles",
+    features: [
+      "Advocacy Campaigns",
+      "SEO & SERP Ownership",
+      "Sponsorship Monetization Kits",
+      "Tender-Ready Digital Profiles",
+    ],
+    flagship: "Digital Trust Architecture",
+  },
+  {
+    id: "professional-translation",
+    title: "Professional Translation & Localization",
+    description:
+      "High-fidelity bilingual excellence. We specialize in translating legal, technical, NGO proposals, and government policies to mitigate 'foreign abstraction'.",
+    price: "Localization Services",
+    icon: "MessageSquare",
+    features: [
+      "Somali–English Localization",
+      "Legal & Technical Translation",
+      "NGO Proposal Localization",
+      "Policy Document Translation",
+    ],
+    flagship: "Cultural Accuracy",
+  },
+  {
+    id: "capacity-building",
+    title: "Capacity Building & Workshops",
+    description:
+      "Custom training dashboards and leadership workshops focusing on digital modernization, operational efficiency, and communication sovereignty.",
+    price: "Workshop Sessions",
+    icon: "Landmark",
+    features: [
+      "Notion-Based Dashboards",
+      "Leadership Training",
+      "Digital Modernization Workshops",
+      "Operational Efficiency Training",
+    ],
+    flagship: "Institutional Knowledge Transfer",
   },
 ];
 
