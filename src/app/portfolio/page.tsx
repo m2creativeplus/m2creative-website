@@ -39,7 +39,7 @@ export default function PortfolioPage() {
           </div>
 
           <div className="space-y-12">
-            {caseStudies.map((cs, i) => (
+            {caseStudies.map((cs) => (
               <article
                 key={cs.slug}
                 id={cs.slug}

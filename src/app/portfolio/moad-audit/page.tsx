@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ShieldAlert, TrendingDown, SearchX, ServerCrash, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ShieldAlert, SearchX, CheckCircle2 } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 
 export default function MoADAuditPage() {

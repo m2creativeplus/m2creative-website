@@ -70,7 +70,7 @@ const pillars = {
   }
 };
 
-export const MegaMenu: React.FC<MegaMenuProps> = ({ isOpen, onClose, activePillar }) => {
+export const MegaMenu: React.FC<MegaMenuProps> = ({ onClose, activePillar }) => {
   if (!activePillar) return null;
   const pillar = pillars[activePillar as keyof typeof pillars];
 

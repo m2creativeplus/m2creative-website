@@ -6,7 +6,6 @@ import {
   Code2,
   Landmark,
   Palette,
-  CheckCircle2,
   Sparkles,
   Rocket,
   MessageSquare,
@@ -70,7 +69,7 @@ export default function ServicesPage() {
         {/* Services Grid */}
         <section className="py-16 px-8 max-w-7xl mx-auto">
           <div className="space-y-12">
-            {services.map((service, i) => (
+            {services.map((service) => (
               <div
                 key={service.id}
                 id={service.id}
@@ -84,7 +83,7 @@ export default function ServicesPage() {
                     {iconMap[service.icon]}
                   </div>
                   <p className="font-mono text-[10px] text-m2-gold uppercase tracking-widest mb-2">
-                    // DEPLOYMENT MODEL
+                    {"// DEPLOYMENT MODEL"}
                   </p>
                   <p className="font-mono text-xs text-m2-text-muted">
                     {service.price}

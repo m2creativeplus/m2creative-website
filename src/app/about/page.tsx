@@ -1,23 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import {
-  Building2,
-  Shield,
-  Palette,
-  Zap,
-  GraduationCap,
-} from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import { founder, siteConfig } from "@/lib/data";
 
-const pillarIcons: Record<string, React.ReactNode> = {
-  Building2: <Building2 size={24} />,
-  Shield: <Shield size={24} />,
-  Palette: <Palette size={24} />,
-  Zap: <Zap size={24} />,
-  GraduationCap: <GraduationCap size={24} />,
-};
+
 
 export default function AboutPage() {
   return (
@@ -117,7 +104,7 @@ export default function AboutPage() {
             <div className="flex-1 p-10 lg:p-12">
               <div className="mb-8">
                 <p className="font-mono text-[10px] text-m2-gold uppercase tracking-widest mb-2">
-                  // LEAD ARCHITECT DATA
+                  {"// LEAD ARCHITECT DATA"}
                 </p>
                 <h2 className="font-heading text-3xl font-bold text-white mb-1">
                   {founder.name}
