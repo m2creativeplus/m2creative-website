@@ -2,20 +2,35 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Send, Mail, MapPin, CheckCircle2 } from "lucide-react";
+import { Send, Mail, MapPin, Globe, CheckCircle2 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { siteConfig } from "@/lib/data";
+
+const AREAS_OF_INTEREST = [
+  "Strategy & Advisory",
+  "Research & Intelligence",
+  "Government Advisory",
+  "Project Development",
+  "Investment Readiness",
+  "Digital Transformation",
+  "Communications & Branding",
+  "Training & Capacity Building",
+  "Partnership / Consortium",
+  "Research Collaboration",
+  "Other",
+];
 
 export default function ContactContent() {
   const [formState, setFormState] = useState<"idle" | "preparing" | "prepared">("idle");
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     organization: "",
-    service: "",
-    budget: "",
+    email: "",
+    phone: "",
+    country: "",
+    interest: "",
     message: "",
   });
 
@@ -24,9 +39,9 @@ export default function ContactContent() {
     setFormState("preparing");
     setError(null);
 
-    const subject = encodeURIComponent(`[M2 Creative Inquiry] ${formData.service}`);
+    const subject = encodeURIComponent(`[M2 Inquiry] ${formData.interest} — ${formData.organization || formData.name}`);
     const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\nOrganization: ${formData.organization}\nService: ${formData.service}\nBudget: ${formData.budget}\n\nMessage:\n${formData.message}`
+      `Full Name: ${formData.name}\nOrganization: ${formData.organization}\nEmail: ${formData.email}\nPhone / WhatsApp: ${formData.phone}\nCountry / Location: ${formData.country}\nArea of Interest: ${formData.interest}\n\nMessage:\n${formData.message}`
     );
     const mailWindow = window.open(
       `mailto:${siteConfig.email}?subject=${subject}&body=${body}`,
@@ -36,14 +51,16 @@ export default function ContactContent() {
 
     if (!mailWindow) {
       setFormState("idle");
-      setError("Your email app could not be opened. Please email us directly.");
+      setError("Your email app could not be opened. Please email us directly at hello@m2creativeconsultancy.com");
       return;
     }
 
-    setFormData({ name: "", email: "", organization: "", service: "", budget: "", message: "" });
+    setFormData({ name: "", organization: "", email: "", phone: "", country: "", interest: "", message: "" });
     setFormState("prepared");
   };
 
+  const inputClasses =
+    "w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all placeholder:text-m2-text-muted/50";
 
   return (
     <>
@@ -62,12 +79,14 @@ export default function ContactContent() {
                 Contact
               </p>
               <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-m2-text mb-6">
-                Let&apos;s Build{" "}
-                <span className="gradient-text-gold">Together</span>
+                Start a{" "}
+                <span className="gradient-text-gold">Conversation</span>
               </h1>
               <p className="text-lg text-m2-text-muted max-w-2xl leading-relaxed">
-                Tell us what you are trying to decide, build or improve. We&apos;ll
-                help you define the right next step.
+                Tell us what you are working on. Whether you are developing a
+                strategy, researching an issue, preparing a project, assessing
+                an investment opportunity or exploring a partnership, we would be
+                pleased to hear from you.
               </p>
             </motion.div>
           </div>
@@ -86,7 +105,7 @@ export default function ContactContent() {
               >
                 <div>
                   <h3 className="font-heading text-lg font-semibold text-m2-text mb-4">
-                    Start a conversation
+                    Get in touch
                   </h3>
                   <div className="space-y-4">
                     <a
@@ -104,6 +123,17 @@ export default function ContactContent() {
                       </div>
                       <span className="text-sm">{siteConfig.location}</span>
                     </div>
+                    <a
+                      href={`https://${siteConfig.domain}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-3 text-m2-text-muted hover:text-m2-gold transition-colors group"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-m2-void-light flex items-center justify-center group-hover:bg-m2-gold/10 transition-colors">
+                        <Globe size={18} className="text-m2-gold" />
+                      </div>
+                      <span className="text-sm">{siteConfig.domain}</span>
+                    </a>
                   </div>
                 </div>
 
@@ -134,7 +164,7 @@ export default function ContactContent() {
                     A considered response
                   </p>
                   <p className="text-sm text-m2-text-muted mt-1">
-                    We review each inquiry and reply with a useful next step.
+                    We review inquiries carefully and respond as soon as practical.
                   </p>
                 </div>
               </motion.div>
@@ -163,153 +193,124 @@ export default function ContactContent() {
                     </h3>
                     <p className="text-m2-text-muted">
                       Your email app should now contain a pre-filled inquiry. Review
-                      it and press send to reach us within 24 hours.
+                      it and press send. We will respond as soon as practical.
                     </p>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="glass p-8 lg:p-10">
+                    {/* Row 1: Name + Organization */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                       <div>
-                        <label
-                          htmlFor="name"
-                          className="block text-sm font-medium text-m2-text mb-2"
-                        >
-                          Name *
+                        <label htmlFor="contact-name" className="block text-sm font-medium text-m2-text mb-2">
+                          Full Name *
                         </label>
                         <input
                           type="text"
-                          id="name"
+                          id="contact-name"
                           required
                           minLength={2}
                           value={formData.name}
-                          onChange={(e) =>
-                            setFormData({ ...formData, name: e.target.value })
-                          }
-                          className="w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all placeholder:text-m2-text-muted/50"
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className={inputClasses}
                           placeholder="Your full name"
                         />
                       </div>
                       <div>
-                        <label
-                          htmlFor="email"
-                          className="block text-sm font-medium text-m2-text mb-2"
-                        >
-                          Email *
+                        <label htmlFor="contact-organization" className="block text-sm font-medium text-m2-text mb-2">
+                          Organization
                         </label>
                         <input
-                          type="email"
-                          id="email"
-                          required
-                          value={formData.email}
-                          onChange={(e) =>
-                            setFormData({ ...formData, email: e.target.value })
-                          }
-                          className="w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all placeholder:text-m2-text-muted/50"
-                          placeholder="your@email.com"
+                          type="text"
+                          id="contact-organization"
+                          value={formData.organization}
+                          onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
+                          className={inputClasses}
+                          placeholder="Your organization (optional)"
                         />
                       </div>
                     </div>
 
-                    <div className="mb-6">
-                      <label
-                        htmlFor="organization"
-                        className="block text-sm font-medium text-m2-text mb-2"
-                      >
-                        Organization
-                      </label>
-                      <input
-                        type="text"
-                        id="organization"
-                        value={formData.organization}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            organization: e.target.value,
-                          })
-                        }
-                        className="w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all placeholder:text-m2-text-muted/50"
-                        placeholder="Your organization (optional)"
-                      />
-                    </div>
-
+                    {/* Row 2: Email + Phone */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
                       <div>
-                        <label
-                          htmlFor="service"
-                          className="block text-sm font-medium text-m2-text mb-2"
-                        >
-                          Service Interest *
+                        <label htmlFor="contact-email" className="block text-sm font-medium text-m2-text mb-2">
+                          Professional Email *
                         </label>
-                        <select
-                          id="service"
+                        <input
+                          type="email"
+                          id="contact-email"
                           required
-                          value={formData.service}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              service: e.target.value,
-                            })
-                          }
-                          className="w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all"
-                        >
-                          <option value="">Select a service</option>
-                          <option value="strategic-consulting">Strategic & Government Consulting</option>
-                          <option value="creative-branding">Creative Solutions & Institutional Branding</option>
-                          <option value="govtech-solutions">GovTech & Digital Solutions</option>
-                          <option value="digital-marketing">B2B/NGO Digital Marketing</option>
-                          <option value="professional-translation">Professional Translation & Localization</option>
-                          <option value="capacity-building">Capacity Building & Workshops</option>
-                          <option value="other">Other</option>
-                        </select>
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          className={inputClasses}
+                          placeholder="your@email.com"
+                        />
                       </div>
                       <div>
-                        <label
-                          htmlFor="budget"
-                          className="block text-sm font-medium text-m2-text mb-2"
-                        >
-                          Budget Range
+                        <label htmlFor="contact-phone" className="block text-sm font-medium text-m2-text mb-2">
+                          Phone / WhatsApp
+                        </label>
+                        <input
+                          type="tel"
+                          id="contact-phone"
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          className={inputClasses}
+                          placeholder="+252 XX XXX XXXX"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Row 3: Country + Area of Interest */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+                      <div>
+                        <label htmlFor="contact-country" className="block text-sm font-medium text-m2-text mb-2">
+                          Country / Location
+                        </label>
+                        <input
+                          type="text"
+                          id="contact-country"
+                          value={formData.country}
+                          onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                          className={inputClasses}
+                          placeholder="e.g. Somaliland, UAE, UK"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="contact-interest" className="block text-sm font-medium text-m2-text mb-2">
+                          Area of Interest *
                         </label>
                         <select
-                          id="budget"
-                          value={formData.budget}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              budget: e.target.value,
-                            })
-                          }
-                          className="w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all"
+                          id="contact-interest"
+                          required
+                          value={formData.interest}
+                          onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
+                          className={inputClasses}
                         >
-                          <option value="">Select budget (optional)</option>
-                          <option value="5k-15k">$5K – $15K</option>
-                          <option value="15k-30k">$15K – $30K</option>
-                          <option value="30k-50k">$30K – $50K</option>
-                          <option value="50k+">$50K+</option>
+                          <option value="">Select an area</option>
+                          {AREAS_OF_INTEREST.map((area) => (
+                            <option key={area} value={area}>
+                              {area}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </div>
 
+                    {/* Message */}
                     <div className="mb-8">
-                      <label
-                        htmlFor="message"
-                        className="block text-sm font-medium text-m2-text mb-2"
-                      >
-                        Tell Us About Your Challenge *
+                      <label htmlFor="contact-message" className="block text-sm font-medium text-m2-text mb-2">
+                        Message *
                       </label>
                       <textarea
-                        id="message"
+                        id="contact-message"
                         required
                         minLength={20}
                         rows={5}
                         value={formData.message}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            message: e.target.value,
-                          })
-                        }
-                        className="w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all resize-none placeholder:text-m2-text-muted/50"
-                        placeholder="Describe your project, goals, and timeline..."
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        className={`${inputClasses} resize-none`}
+                        placeholder="Tell us what you are working on, what you need, and how we can help..."
                       />
                     </div>
 
@@ -321,12 +322,12 @@ export default function ContactContent() {
                       {formState === "preparing" ? (
                         <>
                           <div className="w-5 h-5 border-2 border-m2-void/30 border-t-m2-void rounded-full animate-spin" />
-                          Preparing Email...
+                          Preparing...
                         </>
                       ) : (
                         <>
                           <Send size={18} />
-                          Prepare Email
+                          Submit Inquiry
                         </>
                       )}
                     </button>

@@ -5,7 +5,7 @@ export const companyInfo = {
     "M2 Creative & Consulting helps institutions, businesses, and development partners turn complex challenges into evidence-based strategies, investment-ready projects, and practical solutions.",
   domain: "m2creativeconsultancy.com",
   url: "https://www.m2creativeconsultancy.com",
-  email: "mahmoudawaleh@gmail.com",
+  email: "hello@m2creativeconsultancy.com",
   location: "Hargeisa, Republic of Somaliland",
   founded: 2015,
   social: {
