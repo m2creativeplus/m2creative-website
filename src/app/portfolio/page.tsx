@@ -1,5 +1,9 @@
-"use client";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Portfolio | M2 Creative & Consulting",
+  description: "Explore selected M2 engagements across institutional change, research and digital delivery.",
+};
 import Link from "next/link";
 import MainLayout from "@/components/layout/MainLayout";
 import { caseStudies } from "@/lib/data";
@@ -12,14 +16,14 @@ export default function PortfolioPage() {
         <section className="py-20 px-8 border-b border-m2-border max-w-7xl mx-auto">
           <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-6">
             <span className="w-2 h-2 bg-m2-gold rounded-full animate-pulse"></span>
-            DOSSIER ARCHIVE // RESTRICTED ACCESS // DECLASSIFIED
+            SELECTED WORK // M2 DOSSIER
           </div>
           <h1 className="font-heading text-4xl sm:text-6xl font-bold text-white mb-6">
-            Institutional Memory & <br /> Sovereign Infrastructure
+            Work that helps institutions move forward
           </h1>
           <p className="text-m2-text-muted text-lg max-w-2xl font-body">
-            Real deployments. Hardened architectures. From the parliamentary 
-            halls of the Guurti to the data centers of the Civil Service.
+            Selected engagements across public institutions, businesses and
+            development work in Somaliland.
           </p>
         </section>
 
@@ -85,7 +89,7 @@ export default function PortfolioPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
                     <div>
                       <h3 className="font-mono text-xs text-white uppercase tracking-widest mb-3 border-b border-m2-border pb-2">
-                        System Deficit (Challenge)
+                        The challenge
                       </h3>
                       <p className="text-sm text-m2-text-muted leading-relaxed font-body">
                         {cs.challenge}
@@ -93,7 +97,7 @@ export default function PortfolioPage() {
                     </div>
                     <div>
                       <h3 className="font-mono text-xs text-m2-gold uppercase tracking-widest mb-3 border-b border-m2-border pb-2">
-                        Architectural Resolution
+                        The response
                       </h3>
                       <p className="text-sm text-m2-text-muted leading-relaxed font-body">
                         {cs.solution}
@@ -136,10 +140,10 @@ export default function PortfolioPage() {
               END OF PUBLIC LOG
             </div>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white mb-6">
-              Ready to Upgrade Your Institutional Infrastructure?
+              Have a similar challenge?
             </h2>
             <p className="text-m2-text-muted mb-10 font-body">
-              Let&apos;s architect a sovereign system tailored to your exact operational physics.
+              Let&apos;s discuss the context, the decision and the work required.
             </p>
             <Link href="/contact" className="button-primary">
               INITIATE SECURE COMMS

@@ -1,9 +1,13 @@
-"use client";
 
 import Image from "next/image";
 import MainLayout from "@/components/layout/MainLayout";
+import { Metadata } from "next";
 import { founder, siteConfig } from "@/lib/data";
 
+export const metadata: Metadata = {
+  title: "About | M2 Creative & Consulting",
+  description: "Learn about M2 Creative & Consulting, our approach and the work we do in Somaliland.",
+};
 
 
 export default function AboutPage() {
@@ -14,17 +18,16 @@ export default function AboutPage() {
         <section className="py-20 px-8 border-b border-m2-border max-w-7xl mx-auto">
           <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-6">
             <span className="w-2 h-2 bg-m2-green rounded-full animate-pulse"></span>
-            CORPORATE INTELLIGENCE // DIGITAL AGENCY
+            ABOUT M2 // HARGEISA, SOMALILAND
           </div>
           <h1 className="font-heading text-4xl sm:text-6xl font-bold text-white mb-6">
             M2 Creative & Consulting
           </h1>
           <p className="text-m2-text-muted text-lg max-w-2xl font-body">
-            {siteConfig.name} is an institutional-grade digital agency based
-            in Hargeisa, Republic of Somaliland. We design and build the
-            visual systems, digital platforms, and strategic communications
-            that sovereign institutions need to operate at an international
-            standard.
+            {siteConfig.name} is a Somaliland-based consulting practice. We
+            combine strategy, research, design and digital delivery to help
+            institutions, businesses and development partners do important
+            work with greater clarity.
           </p>
         </section>
 
@@ -33,33 +36,35 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-m2-border">
             <div className="p-10 panel-solid border-b lg:border-b-0 lg:border-r border-m2-border relative">
               <h3 className="font-mono text-m2-gold text-sm mb-4 border-b border-m2-border pb-2 inline-block">
-                01 // OPERATIONAL DOCTRINE
+                01 // HOW WE THINK
               </h3>
               <h2 className="text-2xl font-bold text-white mb-6 font-heading">
                 Building Somaliland&apos;s Digital Future
               </h2>
               <div className="space-y-4 text-m2-text-muted leading-relaxed font-body text-sm">
                 <p>
-                  M2 Creative & Consulting operates with a singular
-                  conviction: that technology should serve sovereignty. In a
-                  world where nations outsource their most critical digital
-                  infrastructure, we execute locally.
+                  M2 Creative & Consulting believes useful work starts with
+                  listening carefully, understanding the context and making
+                  the next decision easier.
                 </p>
                 <p>
-                  As an executing agency, we partner with government entities, international organizations, and private enterprises to deploy automated intelligence platforms and high-density SaaS products.
+                  We work with public institutions, private companies and
+                  development partners on strategy, research, communications
+                  and digital products.
                 </p>
                 <p className="border-l-2 border-m2-gold pl-4 text-white italic">
-                  We don&apos;t just provide services. We build sovereign systems that last generations.
+                  The aim is simple: leave people with a clearer decision and
+                  a stronger way to carry the work forward.
                 </p>
               </div>
             </div>
 
             <div className="p-10 panel-solid grid grid-cols-2 gap-8 items-center bg-m2-void">
               {[
-                { value: "ISO", label: "Standard Aligned" },
-                { value: "10x", label: "Productivity Multiplier" },
-                { value: "SaaS", label: "Infrastructure Deployed" },
-                { value: "5+", label: "Gov Nodes" },
+                { value: "2015", label: "M2 founded" },
+                { value: "30+", label: "Projects and engagements" },
+                { value: "6", label: "Practice areas" },
+                { value: "3", label: "Languages supported" },
               ].map((item, index) => (
                 <div key={item.label} className={`text-center ${index < 2 ? 'border-b border-m2-border pb-8' : 'pt-2'}`}>
                   <p className="font-mono text-3xl font-bold text-m2-gold mb-1">{item.value}</p>
@@ -75,13 +80,13 @@ export default function AboutPage() {
           <div className="mb-12">
             <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-2">
               <span className="w-2 h-2 bg-m2-gold rounded-full"></span>
-              INDEPENDENT STRATEGIC CONSULTANT
+              FOUNDER & LEAD CONSULTANT
             </div>
             <h2 className="font-heading text-3xl md:text-4xl font-bold text-white">
-              The Sovereign Architect
+              The founder and lead consultant
             </h2>
             <p className="text-m2-text-muted text-sm mt-4 max-w-2xl">
-              While M2 Creative & Consulting serves as the executing agency, strategic advisory and governance architecture are spearheaded by its founder operating as an independent consultant.
+              M2 Creative & Consulting is led by its founder, who works directly with clients on strategy, communications, digital products and project development.
             </p>
           </div>
 
@@ -104,7 +109,7 @@ export default function AboutPage() {
             <div className="flex-1 p-10 lg:p-12">
               <div className="mb-8">
                 <p className="font-mono text-[10px] text-m2-gold uppercase tracking-widest mb-2">
-                  {"// LEAD ARCHITECT DATA"}
+                  {"// FOUNDER PROFILE"}
                 </p>
                 <h2 className="font-heading text-3xl font-bold text-white mb-1">
                   {founder.name}

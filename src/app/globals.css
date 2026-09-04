@@ -29,6 +29,20 @@ body {
   background-position: center top;
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-m2-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Hardened UI Utility Classes & Premium Glassmorphism */
 
 .panel-solid {
@@ -117,4 +131,3 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-m2-gold);
 }
-

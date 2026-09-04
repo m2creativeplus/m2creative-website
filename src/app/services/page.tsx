@@ -1,5 +1,9 @@
-"use client";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Services | M2 Creative & Consulting",
+  description: "Explore our Strategy, Research, GovTech, and Project Development services.",
+};
 import Link from "next/link";
 import {
   Building2,
@@ -27,23 +31,23 @@ const iconMap: Record<string, React.ReactNode> = {
 const processSteps = [
   {
     icon: <MessageSquare size={24} />,
-    title: "CONSULT_NODE",
-    description: "Deep-dive discovery session to understand your institutional DNA.",
+    title: "Listen",
+    description: "A focused discovery session to understand your context, priorities and constraints.",
   },
   {
     icon: <Sparkles size={24} />,
-    title: "ARCHITECT_NODE",
-    description: "Blueprint the sovereign system with precision engineering.",
+    title: "Define",
+    description: "Turn the challenge into a clear brief, decision path and practical scope.",
   },
   {
     icon: <Code2 size={24} />,
-    title: "BUILD_NODE",
-    description: "Full-stack implementation with AI-native methodologies.",
+    title: "Deliver",
+    description: "Develop the strategy, communication or digital product with the right people involved.",
   },
   {
     icon: <Rocket size={24} />,
-    title: "LAUNCH_NODE",
-    description: "Deploy, train, and hand over the keys to your digital sovereignty.",
+    title: "Transfer",
+    description: "Document the work, support adoption and leave your team with a system they can use.",
   },
 ];
 
@@ -55,14 +59,14 @@ export default function ServicesPage() {
         <section className="py-20 px-8 border-b border-m2-border max-w-7xl mx-auto">
           <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-6">
             <span className="w-2 h-2 bg-m2-green rounded-full animate-pulse"></span>
-            SYSTEM ARCHITECTURE & INTELLIGENCE LAB
+            STRATEGY, RESEARCH & DELIVERY
           </div>
           <h1 className="font-heading text-4xl sm:text-6xl font-bold text-white mb-6">
-            Digital Sovereignty Systems
+            Practical support for important work
           </h1>
           <p className="text-m2-text-muted text-lg max-w-2xl font-body">
-            We don&apos;t provide services — we build systems that empower nations
-            and enterprises to own their digital future.
+            We help institutions, businesses and development partners understand
+            complex problems, make good decisions and deliver useful change.
           </p>
         </section>
 
@@ -83,13 +87,13 @@ export default function ServicesPage() {
                     {iconMap[service.icon]}
                   </div>
                   <p className="font-mono text-[10px] text-m2-gold uppercase tracking-widest mb-2">
-                    {"// DEPLOYMENT MODEL"}
+                    {"// ENGAGEMENT TYPE"}
                   </p>
                   <p className="font-mono text-xs text-m2-text-muted">
                     {service.price}
                   </p>
                   <p className="font-mono text-[10px] text-white uppercase tracking-widest mt-6 border-b border-m2-border pb-2 inline-block">
-                    FLAGSHIP INSTANCE
+                    FOCUS AREA
                   </p>
                   <p className="font-mono text-xs text-m2-text-muted mt-2">
                     {service.flagship}
@@ -106,7 +110,7 @@ export default function ServicesPage() {
                   </p>
                   
                   <h3 className="font-mono text-[10px] text-white uppercase tracking-widest mb-4">
-                    CORE CAPABILITIES
+                    WHAT WE CAN HELP WITH
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {service.features.map((feature) => (
@@ -132,7 +136,7 @@ export default function ServicesPage() {
         <section className="py-16 px-8 max-w-7xl mx-auto border-t border-m2-border">
           <div className="mb-12">
             <h2 className="font-heading text-2xl font-bold text-white">
-              From Vision to Sovereignty
+              From question to next step
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border border-m2-border">
@@ -165,7 +169,7 @@ export default function ServicesPage() {
               SYSTEM REQUIREMENTS GATHERING
             </div>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white mb-6">
-              Ready to Architect Your Institution?
+              Have a decision to make?
             </h2>
             <p className="text-m2-text-muted mb-10 font-body">
               Tell us about your challenge. We&apos;ll engineer the solution.

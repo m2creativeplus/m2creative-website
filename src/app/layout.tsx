@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import { companyInfo } from "@/lib/company";
 import "./globals.css";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-heading" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://m2creative.agency"),
-  title: "M2 Creative & Consulting | Sovereign Institutional Architecture",
-  description:
-    "We design, build, and deploy AI Workforce Systems, Sovereign Data Lakes, and Governance Technology for institutions across Somaliland and global markets.",
-  keywords: "M2 Creative, digital sovereignty, Somaliland, GovTech, AI, institutional architecture, Guurti, data lakes",
+  metadataBase: new URL(companyInfo.url),
+  title: "M2 Creative & Consulting | Strategy, Research & Project Development",
+  description: companyInfo.description,
+  keywords: "M2 Creative & Consulting, Somaliland, strategy, project development, research, GovTech, institutional architecture",
   icons: {
     icon: [
       { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -19,9 +23,11 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   openGraph: {
     title: "M2 Creative & Consulting",
-    description: "Architecting the Digital Sovereignty of Institutions",
+    description: companyInfo.tagline,
     type: "website",
     locale: "en_US",
+    url: companyInfo.url,
+    siteName: companyInfo.name,
     images: [
       {
         url: "/assets/brand/m2_linkedin_gold_premium_1768684564552.png",
@@ -34,27 +40,46 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "M2 Creative & Consulting",
-    description: "Architecting the Digital Sovereignty of Institutions",
+    description: companyInfo.tagline,
     images: ["/assets/brand/m2_twitter_gold_premium_1768685555828.png"],
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "M2 Creative & Consulting",
-  "url": "https://m2creative.com",
-  "logo": "https://m2creative.com/assets/brand/m2_linkedin_gold_premium_1768684564552.png",
-  "founder": {
-    "@type": "Person",
-    "name": "Mahmoud Awaleh"
-  },
-  "description": "Premium AI Consulting, Branding, Software Development, and Strategic Communications for the Republic of Somaliland and global markets.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Hargeisa",
-    "addressCountry": "Somaliland"
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${companyInfo.url}/#organization`,
+      "name": companyInfo.name,
+      "url": companyInfo.url,
+      "logo": `${companyInfo.url}/assets/brand/m2_linkedin_gold_premium_1768684564552.png`,
+      "sameAs": Object.values(companyInfo.social),
+      "email": companyInfo.email,
+      "foundingDate": companyInfo.founded.toString(),
+      "areaServed": "Somaliland",
+      "knowsAbout": ["Strategic Consulting", "GovTech", "Institutional Branding", "Project Development", "Research"],
+      "founder": {
+        "@type": "Person",
+        "name": "Eng. Mahmoud Mohamed Awaleh"
+      },
+      "description": companyInfo.description,
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Hargeisa",
+        "addressCountry": "Republic of Somaliland"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${companyInfo.url}/#website`,
+      "url": companyInfo.url,
+      "name": companyInfo.name,
+      "publisher": {
+        "@id": `${companyInfo.url}/#organization`
+      }
+    }
+  ]
 };
 
 export default function RootLayout({
@@ -63,14 +88,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

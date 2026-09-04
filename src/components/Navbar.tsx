@@ -5,12 +5,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import M2Logo from "@/components/M2Logo";
 
 const navLinks = [
   { label: "Governance", href: "/about" },
   { label: "Intelligence", href: "/services" },
+  { label: "Sectors", href: "/sectors" },
   { label: "Infrastructure", href: "/products" },
-  { label: "Dossier", href: "/portfolio" },
+  { label: "Dossier", href: "/projects" },
+  { label: "AI Studio", href: "/studio" },
 ];
 
 export default function Navbar() {
@@ -28,16 +31,14 @@ export default function Navbar() {
     <nav
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
         scrolled
-          ? "bg-black/70 backdrop-blur-2xl border-b border-m2-gold/10 shadow-[0_1px_40px_rgba(0,0,0,0.6)] py-4"
-          : "bg-transparent border-b border-white/5 py-6"
+          ? "bg-[#09090b]/95 border-white/10 shadow-[0_1px_30px_rgba(0,0,0,0.45)] backdrop-blur-2xl py-4"
+          : "bg-[#09090b] border-white/10 py-6"
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-8 lg:px-12 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center group">
-          <span className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-white">
-            M2_CREATIVE<span className="text-m2-gold">::</span>
-          </span>
+        <Link href="/" className="flex items-center group" aria-label="M2 Creative home">
+          <M2Logo width={108} priority className="brightness-0 invert" />
         </Link>
 
         {/* Desktop Links */}
@@ -60,6 +61,8 @@ export default function Navbar() {
 
         {/* Mobile Toggle */}
         <button 
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
           className="lg:hidden text-white"
           onClick={() => setIsOpen(!isOpen)}
         >

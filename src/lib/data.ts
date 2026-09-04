@@ -1,118 +1,105 @@
 // M2 Creative & Consulting — Site Data
 // Single source of truth for all website content
 
-export const siteConfig = {
-  name: "M2 Creative Plus",
-  tagline: "Architecting the Digital Future of East Africa.",
-  description:
-    "AI-native digital transformation agency. We build sovereign systems for governments and enterprises across East Africa.",
-  domain: "m2creative.agency",
-  email: "mahmoudawaleh@gmail.com",
-  location: "Hargeisa, Republic of Somaliland",
-  founded: 2020,
-  social: {
-    linkedin: "https://linkedin.com/in/mahmoudawaleh",
-    github: "https://github.com/mahmoudawaleh",
-    twitter: "https://x.com/m2creative",
-    behance: "https://behance.net/m2creative",
-  },
-};
+import { companyInfo } from "./company";
+
+export const siteConfig = companyInfo;
 
 export const stats = [
-  { value: "ISO", label: "Standard Aligned" },
-  { value: "6+", label: "Years of Impact" },
-  { value: "30+", label: "Projects Delivered" },
-  { value: "500+", label: "AI Workflows Built" },
+  { value: "2015", label: "M2 founded" },
+  { value: "30+", label: "Projects and engagements" },
+  { value: "6", label: "Practice areas" },
+  { value: "3", label: "Languages supported" },
 ];
 
 export const services = [
   {
     id: "strategic-consulting",
-    title: "Strategic & Government Consulting",
+    title: "Strategy & government advisory",
     description:
-      "Policy-level advisory for Ministries and Parastatals. We guide agencies toward ISO 9001/14298 certification frameworks and design localized operational strategies.",
-    price: "Institutional Advisory",
+      "Practical advice for ministries, public agencies and businesses making important decisions about policy, operations and growth.",
+    price: "Advisory engagement",
     icon: "Building2",
     features: [
-      "ISO Modernization & Compliance",
-      "Tender & Procurement Analytics",
-      "Business & Communication Strategy",
-      "Operational SOP Design",
+      "Institutional strategy",
+      "Procurement and tender analysis",
+      "Operating model design",
+      "Policies, procedures and decision support",
     ],
     flagship: "Government Advisory",
   },
   {
     id: "creative-branding",
-    title: "Creative Solutions & Institutional Branding",
+    title: "Communications & brand systems",
     description:
-      "Design is Policy. We transform complex legislation into 20-page executive visual reports and establish unified visual identity systems that project authority and trust.",
-    price: "The Ministry Starter Pack",
+      "Clear visual and editorial systems that help institutions explain their work, build trust and communicate consistently.",
+    price: "Communications engagement",
     icon: "Palette",
     features: [
-      "Brand Identity Systems",
-      "The Policy Visualizer",
-      "Security & Print Design",
-      "Strategic Document Formatting",
+      "Brand identity systems",
+      "Reports and policy communication",
+      "Security and print design",
+      "Editorial production",
     ],
     flagship: "Visual Sovereignty",
   },
   {
     id: "govtech-solutions",
-    title: "GovTech & Digital Solutions",
+    title: "Digital transformation & GovTech",
     description:
-      "We build scalable digital infrastructure. From custom tracking dashboards to government portals, we deploy AI and cloud databases for rapid data intelligence.",
-    price: "GovTech Portal License",
+      "Digital products and information systems that make work easier to manage, measure and improve.",
+    price: "Digital delivery",
     icon: "Code2",
     features: [
-      "SaaS Platform Development",
-      "Government Next.js Portals",
-      "AI Workflow Automation",
-      "High-Density Databases",
+      "Web platforms and portals",
+      "Operational dashboards",
+      "Workflow automation",
+      "Data architecture",
     ],
     flagship: "Sovereign SaaS",
   },
   {
     id: "digital-marketing",
-    title: "B2B/NGO Digital Marketing",
+    title: "Digital presence & campaigns",
     description:
-      "Behavioral change campaigns and strategic presence. Ensuring local businesses capture international search traffic and delivering turnkey sponsorship kits.",
-    price: "Campaign Architecture",
+      "Focused digital communications for businesses, NGOs and public-interest initiatives that need to reach the right people.",
+    price: "Campaign engagement",
     icon: "Sparkles",
     features: [
-      "Advocacy Campaigns",
-      "SEO & SERP Ownership",
-      "Sponsorship Monetization Kits",
-      "Tender-Ready Digital Profiles",
+      "Campaign strategy",
+      "Search and content planning",
+      "Stakeholder communications",
+      "Tender-ready digital profiles",
     ],
     flagship: "Digital Trust Architecture",
   },
   {
     id: "professional-translation",
-    title: "Professional Translation & Localization",
+    title: "Translation & localization",
     description:
-      "High-fidelity bilingual excellence. We specialize in translating legal, technical, NGO proposals, and government policies to mitigate 'foreign abstraction'.",
-    price: "Localization Services",
+      "Careful Somali–English translation and localization for legal, technical, policy and development documents.",
+    price: "Localization engagement",
     icon: "MessageSquare",
     features: [
-      "Somali–English Localization",
-      "Legal & Technical Translation",
-      "NGO Proposal Localization",
-      "Policy Document Translation",
+      "Somali–English localization",
+      "Legal and technical translation",
+      "Proposal localization",
+      "Policy document translation",
     ],
     flagship: "Cultural Accuracy",
   },
   {
     id: "capacity-building",
-    title: "Capacity Building & Workshops",
+    title: "Training & capacity building",
     description:
-      "Custom training dashboards and leadership workshops focusing on digital modernization, operational efficiency, and communication sovereignty.",
-    price: "Workshop Sessions",
+      "Practical workshops that help teams adopt better systems, communicate clearly and carry new capabilities forward.",
+    price: "Workshop engagement",
     icon: "Landmark",
     features: [
-      "Notion-Based Dashboards",
-      "Leadership Training",
-      "Digital Modernization Workshops",
-      "Operational Efficiency Training",
+      "Team and leadership workshops",
+      "Digital working practices",
+      "Knowledge management",
+      "Operational improvement",
     ],
     flagship: "Institutional Knowledge Transfer",
   },
@@ -125,7 +112,7 @@ export const products = [
     status: "Blueprint Complete",
     statusColor: "purple",
     description:
-      "The ultimate creator economy platform for Africa. AI Labs, digital marketplace, training academy, and Somali language premium features.",
+      "A creator-focused platform concept combining learning, digital products and Somali-language features.",
     tech: ["Next.js", "Convex", "AI"],
     revenue: "Empowering Creators",
   },
@@ -155,7 +142,7 @@ export const products = [
     status: "PRD Complete",
     statusColor: "purple",
     description:
-      "Next-gen moving billboard platform. GPS-verified campaigns connecting brands with high-visibility transit assets.",
+      "A moving billboard platform concept for connecting brands with transit-based campaigns.",
     tech: ["React Native", "Supabase", "GPS"],
     revenue: "High-Visibility Reach",
   },
@@ -165,7 +152,7 @@ export const products = [
     status: "Planning",
     statusColor: "gold",
     description:
-      "Digital sovereignty through privacy-first VPN infrastructure. Built for Somaliland's unique connectivity landscape.",
+      "A privacy-first VPN concept designed around Somaliland’s connectivity context.",
     tech: ["WireGuard", "Node.js"],
     revenue: "Sovereign Security",
   },
@@ -175,7 +162,7 @@ export const products = [
     status: "Planning",
     statusColor: "gold",
     description:
-      "Digital profile suite for government officials. QR-enabled identity cards, e-signatures, and AI-powered media kits.",
+      "A digital profile concept for public officials, including QR-enabled identity cards and media materials.",
     tech: ["Next.js", "QR", "AI"],
     revenue: "Digital Identity",
   },
@@ -307,41 +294,41 @@ export const caseStudies = [
 export const founder = {
   name: "Eng. Mahmoud Mohamed Awaleh",
   nameSomali: "Maxamuud Maxamed Cawaale",
-  title: "Strategic Architect | Founder & CEO",
-  bio: "Mahmoud Mohamed Awaleh is a Somaliland strategic architect who has played a pivotal role in the digital and institutional modernization of the Republic of Somaliland. Over 15+ years, he has architected national systems (National ID, VISA) and established the groundwork for \"Functional Sovereignty\" in the digital age.",
+  title: "Founder & lead consultant",
+  bio: "Mahmoud Mohamed Awaleh is a Somaliland-based consultant working across institutional strategy, communications, digital products and project development.",
   pillars: [
     {
       icon: "Building2",
-      title: "Institutional Modernization",
-      description: "Transforming state bureaucracy into high-efficiency service delivery engines.",
+      title: "Institutional improvement",
+      description: "Helping teams clarify roles, processes and priorities.",
     },
     {
       icon: "Shield",
-      title: "Digital Sovereignty",
-      description: "Asserting nationhood through secure code, country codes, and ICAO-compliant frameworks.",
+      title: "Digital capability",
+      description: "Building practical digital tools that fit local needs and working realities.",
     },
     {
       icon: "Palette",
-      title: "Brand Nationalism",
-      description: "Using aesthetics to project national power and preserve cultural identity.",
+      title: "Clear communication",
+      description: "Making complex work easier to understand and act on.",
     },
     {
       icon: "Zap",
-      title: "Infrastructure & Innovation",
-      description: "Building the physical/digital rails for a futuristic East Africa.",
+      title: "Project development",
+      description: "Turning ideas into structured, testable plans.",
     },
     {
       icon: "GraduationCap",
-      title: "Knowledge Transfer",
-      description: "Architecting the Second Brain for the nation through AI and the M2 Academy.",
+      title: "Knowledge transfer",
+      description: "Documenting the work so teams can keep using and improving it.",
     },
   ],
   achievements: [
-    "Institutional Frameworks delivered for SNPA",
-    "Lead designer of ICAO-compliant National ID Card",
-    "Official designer for the Presidential Gold Collection",
-    "Managed 16.6M characters of institutional knowledge",
-    "Architected 500+ AI workflows",
+    "Institutional frameworks developed for SNPA",
+    "National identity and public-sector design work",
+    "Strategic communications and brand systems",
+    "Digital products and operational prototypes",
+    "Training, documentation and knowledge systems",
   ],
 };
 

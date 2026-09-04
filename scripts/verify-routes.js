@@ -2,15 +2,15 @@
 const fs = require('fs');
 const path = require('path');
 
-const nextDir = path.join(__dirname, '..', '.next', 'server', 'app');
+const exportDir = path.join(__dirname, '..', 'out');
 
 console.log("=========================================");
 console.log("🚦 M2 QA: Post-Build Route Verification");
 console.log("=========================================");
 
-if (!fs.existsSync(nextDir)) {
-  console.error("❌ FATAL: .next/server/app directory not found.");
-  console.error("💡 You must run 'npm run build' before verifying routes.");
+if (!fs.existsSync(exportDir)) {
+  console.error("❌ FATAL: out directory not found.");
+  console.error("💡 You must run 'npm run build' before verifying the static export.");
   process.exit(1);
 }
 
@@ -30,14 +30,24 @@ function traverseDir(dir, fileList = []) {
 }
 
 try {
-  const builtFiles = traverseDir(nextDir);
+  const builtFiles = traverseDir(exportDir);
   if (builtFiles.length === 0) {
-    console.error("❌ QA Failed: No built routes found in .next directory.");
+    console.error("❌ QA Failed: No built routes found in out directory.");
     process.exit(1);
   }
 
   const htmlRoutes = builtFiles.filter(f => f.endsWith('.html')).length;
   const jsonRoutes = builtFiles.filter(f => f.endsWith('.json')).length;
+  const expectedRoutes = ['', 'about', 'services', 'products', 'portfolio', 'contact'];
+  const missingRoutes = expectedRoutes.filter(route => {
+    const target = route ? path.join(exportDir, route, 'index.html') : path.join(exportDir, 'index.html');
+    return !fs.existsSync(target);
+  });
+
+  if (missingRoutes.length > 0) {
+    console.error(`❌ QA Failed: Missing expected routes: ${missingRoutes.join(', ')}`);
+    process.exit(1);
+  }
 
   console.log(`✅ QA Passed: Build generated successfully.`);
   console.log(`   - HTML Routes verified: ${htmlRoutes}`);

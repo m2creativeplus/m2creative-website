@@ -16,7 +16,7 @@ export default function NotFound() {
         </p>
         <h1 className="text-7xl font-bold font-heading tracking-tight">404</h1>
         <p className="text-m2-text-muted text-lg">
-          This page does not exist in the sovereign architecture.
+          This page does not exist. Return to the M2 homepage or explore the practice.
         </p>
         <Link
           href="/"

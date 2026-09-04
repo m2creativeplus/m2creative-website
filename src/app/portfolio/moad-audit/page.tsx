@@ -1,5 +1,9 @@
-"use client";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "MoAD Digital Audit | M2 Creative & Consulting",
+  description: "Strategic digital audit and roadmap for the Ministry of Agricultural Development.",
+};
 import Link from "next/link";
 import { ArrowLeft, ShieldAlert, SearchX, CheckCircle2 } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";

@@ -26,7 +26,7 @@ export function M2Logo({
   className = "",
   color = "gold",
 }: M2IconProps) {
-  const id = React.useId();
+  const id = `m2-logo-${variant}-${color}`;
   const c = colorMap[color];
 
   if (variant === "favicon") {
@@ -249,8 +249,7 @@ export function M2BrandIcon({
   size?: number;
   className?: string;
 }) {
-  const id = React.useId();
-
+  const id = `m2-brand-${icon}`;
   const icons: Record<string, React.ReactNode> = {
     sovereignty: (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" className={className}>

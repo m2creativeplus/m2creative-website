@@ -1,5 +1,9 @@
-"use client";
+import { Metadata } from "next";
 
+export const metadata: Metadata = {
+  title: "Products & Tech | M2 Creative & Consulting",
+  description: "A selection of M2 product concepts and digital platforms, from workshop operations to public information systems.",
+};
 import { ExternalLink } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import { products, techStack } from "@/lib/data";
@@ -19,14 +23,14 @@ export default function ProductsPage() {
         <section className="py-20 px-8 border-b border-m2-border max-w-7xl mx-auto">
           <div className="font-mono text-xs text-m2-gold uppercase tracking-widest flex items-center gap-4 mb-6">
             <span className="w-2 h-2 bg-m2-green rounded-full animate-pulse"></span>
-            INFRASTRUCTURE & ECOSYSTEM
+            PRODUCTS & PLATFORMS
           </div>
           <h1 className="font-heading text-4xl sm:text-6xl font-bold text-white mb-6">
             The M2 Product Suite
           </h1>
           <p className="text-m2-text-muted text-lg max-w-2xl font-body">
-            A complete ecosystem of sovereign technology products — from
-            creator economy platforms to GovTech infrastructure.
+            A selection of digital products we are building, testing or
+            developing with partners.
           </p>
         </section>
 
@@ -93,7 +97,7 @@ export default function ProductsPage() {
         <section className="py-16 px-8 max-w-7xl mx-auto">
           <div className="mb-12">
             <h2 className="font-heading text-2xl font-bold text-white">
-              Sovereign Tech Stack
+              Technology we use
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-0 border border-m2-border">

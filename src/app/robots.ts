@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { companyInfo } from "@/lib/company";
 
 export const dynamic = "force-static";
 
@@ -11,6 +12,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/admin/", "/_next/"],
       },
     ],
-    sitemap: "https://m2creative-website.vercel.app/sitemap.xml",
+    sitemap: `${companyInfo.url}/sitemap.xml`,
   };
 }
