@@ -15,13 +15,18 @@
     "prepush": "npm run typecheck && npm run lint && npm run build && npm run test && npm run verify-routes"
   },
   "dependencies": {
+    "@sanity/image-url": "^2.1.1",
+    "@sanity/vision": "^6.13.1",
     "convex": "^1.32.0",
     "framer-motion": "^12.34.2",
     "lucide-react": "^0.574.0",
     "next": "16.1.6",
     "next-auth": "^4.24.15",
+    "next-sanity": "^13.3.4",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "sanity": "^6.13.1",
+    "styled-components": "^6.5.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
