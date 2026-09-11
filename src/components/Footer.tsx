@@ -1,81 +1,83 @@
 import Link from "next/link";
-import Image from "next/image";
-import { siteConfig } from "@/lib/data";
-import M2Logo from "@/components/M2Icons";
-import { Typography } from "@/components/ui/Typography";
+import M2Logo from "@/components/M2Logo";
+
+const exploreLinks = [
+  { label: "What We Do", href: "/what-we-do" },
+  { label: "Industries", href: "/industries" },
+  { label: "Insights", href: "/insights" },
+  { label: "Opportunities", href: "/opportunities" },
+  { label: "About", href: "/about" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact", href: "/contact" },
+];
+
+const infoLinks = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+  { label: "Accessibility", href: "/accessibility" },
+  { label: "Disclaimer", href: "/disclaimer" },
+];
 
 export default function Footer() {
-  const brandMarks = [
-    ["LinkedIn", "/assets/brand/m2_linkedin_gold_black_1768685753111.png", siteConfig.social.linkedin],
-    ["GitHub", "/assets/brand/m2_github_gold_black_1768692420645.png", siteConfig.social.github],
-    ["Behance", "/assets/brand/m2_behance_gold_black_1768693628058.png", siteConfig.social.behance],
-    ["X", "/assets/brand/m2_twitter_gold_black_1768692353678.png", siteConfig.social.twitter],
-  ];
-
   return (
-    <footer className="bg-m2-void border-t border-m2-border py-24 relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-m2-gold/5 rounded-full blur-[128px] -translate-x-1/2 translate-y-1/2 pointer-events-none" />
-      
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col items-center text-center">
-        {/* Logo */}
-        <div className="mb-8">
-          <M2Logo size={48} color="gold" variant="mark" />
-        </div>
-        
-        {/* Name */}
-        <Typography variant="h3" className="mb-4 text-white !tracking-widest !uppercase">
-          {siteConfig.name}
-        </Typography>
-        
-        {/* Tagline */}
-        <Typography variant="body" className="max-w-md mb-12 opacity-60">
-          Strategy, research, project development and digital delivery from Hargeisa.
-        </Typography>
+    <footer className="bg-[#050505] border-t border-white/8">
+      <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-20 lg:py-24">
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.4fr_1fr_1fr]">
+          {/* Brand */}
+          <div>
+            <M2Logo width={100} className="brightness-0 invert mb-6" />
+            <p className="text-sm leading-7 text-white/45 max-w-sm">
+              Strategy, technology, intelligence and creative solutions for organizations building what comes next.
+            </p>
+            <a
+              href="mailto:consulting@m2creativeconsultancy.com"
+              className="mt-6 inline-block text-[11px] font-bold uppercase tracking-[0.18em] text-[#b78327] hover:text-white transition-colors"
+            >
+              consulting@m2creativeconsultancy.com
+            </a>
+          </div>
 
-        {/* Links */}
-        <div className="flex flex-wrap justify-center gap-x-12 gap-y-4 mb-16">
-          {[
-            { label: "Work", href: "/portfolio" },
-            { label: "Services", href: "/services" },
-            { label: "Ecosystem", href: "/products" },
-            { label: "About", href: "/about" },
-            { label: "Contact", href: "/contact" },
-          ].map(({ label, href }) => (
-             <Link key={label} href={href} className="text-xs font-heading font-bold uppercase tracking-[4px] text-m2-text-muted hover:text-m2-gold transition-colors">
-               {label}
-             </Link>
-          ))}
+          {/* Explore */}
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/30 mb-6">Explore</p>
+            <div className="flex flex-col gap-3">
+              {exploreLinks.map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50 hover:text-white transition-colors"
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Information */}
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/30 mb-6">Information</p>
+            <div className="flex flex-col gap-3">
+              {infoLinks.map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/50 hover:text-white transition-colors"
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Legal / Social */}
-        <div className="w-full pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-          <div className="flex items-center gap-6">
-            {Object.entries(siteConfig.social).map(([platform, url]) => (
-              <a 
-                key={platform} 
-                href={url} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-m2-text-muted hover:text-m2-gold transition-colors"
-                aria-label={platform}
-              >
-                 <span className="text-[10px] font-bold uppercase tracking-widest">{platform}</span>
-              </a>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3" aria-label="M2 digital network">
-            {brandMarks.map(([label, src, href]) => (
-              <a key={label} href={href} aria-label={label} className="opacity-60 transition hover:opacity-100">
-                <Image src={src} alt="" width={28} height={28} className="object-contain" />
-              </a>
-            ))}
-          </div>
-          
-          <div className="text-[10px] text-m2-text-muted/40 font-mono flex items-center gap-4">
-            <span>© {new Date().getFullYear()} M2 CREATIVE & CONSULTING</span>
-            <span className="h-3 w-[1px] bg-white/10" />
-            <span>HARGEISA, REPUBLIC OF SOMALILAND</span>
-          </div>
+        {/* Bottom bar */}
+        <div className="mt-16 pt-8 border-t border-white/8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <p className="text-[10px] font-mono text-white/25">
+            © {new Date().getFullYear()} M2 Creative & Consulting. All rights reserved.
+          </p>
+          <p className="text-[10px] font-mono text-white/25">
+            m2creativeconsultancy.com
+          </p>
         </div>
       </div>
     </footer>
