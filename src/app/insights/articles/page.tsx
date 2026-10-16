@@ -1,5 +1,4 @@
 import PageHero from "@/components/PageHero";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
 

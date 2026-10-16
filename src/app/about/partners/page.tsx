@@ -1,5 +1,5 @@
 import PageHero from "@/components/PageHero";
-import Image from "next/image";
+import Link from "next/link";
 
 export default function PartnersPage() {
   const clients = [
@@ -49,12 +49,12 @@ export default function PartnersPage() {
             <p className="text-neutral-400 max-w-2xl mx-auto mb-8">
                 Whether you need a complete institutional digital transformation, a new brand identity, or strategic consulting, we are ready to help.
             </p>
-            <a 
+            <Link 
                 href="/contact"
                 className="inline-flex items-center justify-center px-8 py-4 border border-transparent text-base font-bold rounded-sm text-neutral-900 bg-[#b78327] hover:bg-[#c99538] transition-colors uppercase tracking-wider"
             >
                 Discuss Your Project
-            </a>
+            </Link>
         </div>
       </div>
     </div>

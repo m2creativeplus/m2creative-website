@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 
 export default function CaseStudiesPage() {
   const [activeCategory, setActiveCategory] = useState("all");

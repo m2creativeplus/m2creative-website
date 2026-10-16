@@ -1,6 +1,6 @@
 import PageHero from "@/components/PageHero";
 import Image from "next/image";
-import { ArrowRight, Users, Palette, Building, ShieldCheck } from "lucide-react";
+import { ArrowRight, Palette, Building, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 
 export default function AboutM2Page() {

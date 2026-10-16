@@ -1,91 +1,84 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, MapPin, Building2, ShieldCheck, Mail } from "lucide-react";
 
 export default function FloatingLeadCard() {
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    // Real implementation would wire to Formspree or Convex
-  };
-
-  if (submitted) {
-    return (
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="bg-[#0f1113] border border-[#b78327]/30 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50 flex flex-col items-center justify-center text-center min-h-[320px]"
-      >
-        <CheckCircle2 size={48} className="text-[#b78327] mb-4" />
-        <h3 className="text-xl font-semibold text-white mb-2">Request Received</h3>
-        <p className="text-[#53646d] text-sm">Our partners will be in touch shortly to discuss your strategic requirements.</p>
-      </motion.div>
-    );
-  }
-
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.3 }}
-      className="bg-[#0f1113]/95 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl shadow-black/50"
+      transition={{ delay: 0.25, duration: 0.5 }}
+      className="bg-[#0f1113]/95 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-7 shadow-2xl shadow-black/80 relative overflow-hidden"
     >
-      <div className="mb-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#b78327] mb-2">Private Consultation</p>
-        <h3 className="text-xl font-semibold text-white">Discuss a project</h3>
+      {/* Decorative top accent line */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#b78327] to-transparent" />
+
+      {/* Header */}
+      <div className="mb-5">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#b78327]/30 bg-[#b78327]/10 px-3 py-1 mb-3">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#b78327] animate-pulse" />
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#e2b65d]">
+            Institutional Advisory
+          </span>
+        </div>
+        <h3 className="text-2xl font-bold tracking-tight text-white">
+          Discuss a project
+        </h3>
+        <p className="mt-1.5 text-xs text-white/60 leading-relaxed">
+          Strategic partnership for government ministries, public institutions, and enterprise leaders.
+        </p>
       </div>
-      
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <div>
-          <label htmlFor="name" className="sr-only">Full Name</label>
-          <input 
-            type="text" 
-            id="name" 
-            required 
-            placeholder="Your name" 
-            className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#b78327] transition-colors"
-          />
+
+      {/* Standard Location & Firm Telemetry */}
+      <div className="space-y-3 rounded-xl border border-white/5 bg-black/40 p-4 mb-5">
+        <div className="flex items-start gap-3">
+          <MapPin size={16} className="text-[#b78327] shrink-0 mt-0.5" />
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-white/40">Standard Location</div>
+            <div className="text-xs font-semibold text-white">Hargeisa, Republic of Somaliland</div>
+            <div className="text-[11px] text-white/50">Independence Avenue • M2 Advisory HQ</div>
+          </div>
         </div>
-        <div>
-          <label htmlFor="email" className="sr-only">Work Email</label>
-          <input 
-            type="email" 
-            id="email" 
-            required 
-            placeholder="Work email address" 
-            className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#b78327] transition-colors"
-          />
+
+        <div className="h-[1px] bg-white/5 w-full" />
+
+        <div className="flex items-start gap-3">
+          <Building2 size={16} className="text-[#b78327] shrink-0 mt-0.5" />
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-white/40">Scope of Work</div>
+            <div className="text-xs text-white/80">GovTech, Public Sector Reform & Strategic AI</div>
+          </div>
         </div>
-        <div>
-          <label htmlFor="type" className="sr-only">Engagement Type</label>
-          <select 
-            id="type" 
-            required
-            className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-[#b78327] transition-colors appearance-none"
-          >
-            <option value="" disabled selected className="text-white/30">Select engagement type...</option>
-            <option value="strategy">Strategy & Advisory</option>
-            <option value="digital">Digital Transformation</option>
-            <option value="research">Intelligence & Research</option>
-            <option value="project">Project Development</option>
-          </select>
+
+        <div className="h-[1px] bg-white/5 w-full" />
+
+        <div className="flex items-start gap-3">
+          <ShieldCheck size={16} className="text-[#009639] shrink-0 mt-0.5" />
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-white/40">Institutional Record</div>
+            <div className="text-xs text-white/80">SNPA • Guurti • CSC • MoWRD WaterOS</div>
+          </div>
         </div>
-        
-        <button 
-          type="submit" 
-          className="mt-2 w-full bg-white text-black font-semibold rounded-lg px-4 py-3 text-sm flex items-center justify-center gap-2 hover:bg-[#e2b65d] transition-colors"
-        >
-          Request Consultation <ArrowRight size={16} />
-        </button>
-      </form>
-      
-      <p className="mt-4 text-center text-[10px] text-white/40">
-        Protected by M2 Privacy protocols.
-      </p>
+      </div>
+
+      {/* Direct Action Link */}
+      <Link
+        href="/contact"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#b78327] px-5 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#09090b] shadow-lg shadow-[#b78327]/20 transition-all hover:bg-[#e2b65d] hover:gap-3"
+      >
+        Initiate Project Discussion <ArrowUpRight size={15} />
+      </Link>
+
+      {/* Communications Line */}
+      <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[10px] text-white/45">
+        <a href="mailto:consulting@m2creativeconsultancy.com" className="hover:text-white transition-colors flex items-center gap-1.5">
+          <Mail size={12} className="text-[#b78327]" /> consulting@m2creativeconsultancy.com
+        </a>
+      </div>
     </motion.div>
   );
 }
+
