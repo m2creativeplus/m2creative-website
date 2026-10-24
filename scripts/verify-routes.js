@@ -40,8 +40,10 @@ try {
   const jsonRoutes = builtFiles.filter(f => f.endsWith('.json')).length;
   const expectedRoutes = ['', 'about', 'services', 'products', 'portfolio', 'contact'];
   const missingRoutes = expectedRoutes.filter(route => {
-    const target = route ? path.join(exportDir, route, 'index.html') : path.join(exportDir, 'index.html');
-    return !fs.existsSync(target);
+    if (!route) return !fs.existsSync(path.join(exportDir, 'index.html'));
+    const flatFile = path.join(exportDir, `${route}.html`);
+    const dirIndex = path.join(exportDir, route, 'index.html');
+    return !fs.existsSync(flatFile) && !fs.existsSync(dirIndex);
   });
 
   if (missingRoutes.length > 0) {
