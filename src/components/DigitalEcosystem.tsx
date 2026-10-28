@@ -34,17 +34,28 @@ const ventures = [
     num: "04",
     title: "MASS OS (VWMS)",
     description: "Sovereign multi-tenant vehicle workshop management and fleet telemetry operating system, built for commercial and public sector transport.",
-    tags: ["Fleet OS", "Enterprise", "Logistics"],
+    tags: ["Fleet OS", "Enterprise", "Logistics", "Live"],
     icon: Wrench,
-    href: "/products",
+    href: "https://mass.m2creativeconsultancy.com",
+    external: true,
   },
   {
     num: "05",
     title: "MoWRD WaterOS",
     description: "National water security and agricultural intelligence system developed with the Ministry of Water Resources Development.",
-    tags: ["Water Security", "Civic Tech", "MoWRD"],
+    tags: ["Water Security", "Civic Tech", "MoWRD", "Live"],
     icon: Droplets,
-    href: "/portfolio",
+    href: "https://water.m2creativeconsultancy.com",
+    external: true,
+  },
+  {
+    num: "06",
+    title: "Guurti Sovereign Portal",
+    description: "Legislative modernization, archival digitization, and elder council intelligence portal for the Republic of Somaliland House of Elders.",
+    tags: ["GovTech", "Parliamentary", "Sovereign", "Live"],
+    icon: Shield,
+    href: "https://guurti.m2creativeconsultancy.com",
+    external: true,
   },
 ];
 
@@ -113,6 +124,8 @@ export default function DigitalEcosystem() {
 
                   <Link
                     href={venture.href}
+                    target={venture.href.startsWith("http") ? "_blank" : undefined}
+                    rel={venture.href.startsWith("http") ? "noopener noreferrer" : undefined}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#b78327] hover:text-[#e2b65d] transition-colors"
                   >
                     Explore System <ArrowUpRight size={14} />
