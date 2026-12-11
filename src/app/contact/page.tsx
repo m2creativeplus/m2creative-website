@@ -36,13 +36,25 @@ export default function ContactPage() {
     if (!validateForm()) return;
 
     setIsSubmitting(true);
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    setFormData({ firstName: "", lastName: "", email: "", phone: "", subject: "", message: "" });
-    setTimeout(() => setIsSubmitted(false), 5000);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setErrors({ message: data.error || "Failed to submit inquiry. Please email consulting@m2creativeconsultancy.com." });
+        return;
+      }
+      setIsSubmitted(true);
+      setFormData({ firstName: "", lastName: "", email: "", phone: "", subject: "", message: "" });
+      setTimeout(() => setIsSubmitted(false), 5000);
+    } catch {
+      setErrors({ message: "Network error submitting inquiry. Please try again." });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {

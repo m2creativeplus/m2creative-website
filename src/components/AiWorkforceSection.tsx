@@ -88,12 +88,12 @@ export default function AiWorkforceSection() {
 
               {/* Terminal Body */}
               <div className="p-5 space-y-2.5 text-white/80 leading-relaxed bg-[#050505]">
-                <div className="text-white/40">// M2 Execution Intelligence Governor — Live Stream</div>
+                <div className="text-white/40">{"// M2 Execution Intelligence Governor — Live Stream"}</div>
                 <div className="text-[#b78327]">$ m2os status --active-worker={selectedAgent.id}</div>
                 <div className="text-[#009639]">✓ Agent state: [VERIFIED]</div>
                 <div className="text-white/60">  Mission: {selectedAgent.role}</div>
-                <div className="text-white/60">  Memory Context: M2_MEMORY.db (35,976 FTS5 documents)</div>
-                <div className="text-white/40 pt-2">// Ingesting sovereign national data vectors</div>
+                <div className="text-white/60">  Memory Context: M2_MEMORY.db (55,053 FTS5 documents)</div>
+                <div className="text-white/40 pt-2">{"// Ingesting sovereign national data vectors"}</div>
                 <div className="text-[#b78327]">$ m2os run audit --verify-routes --zero-tokens</div>
                 <div className="text-[#4EC9B0]">→ 90 routes verified against Turbopack cache</div>
                 <div className="text-[#4EC9B0]">→ Core Web Vitals threshold: LCP &lt; 1.2s | INP &lt; 100ms</div>

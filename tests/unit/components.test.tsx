@@ -6,8 +6,8 @@ import { HeroScrollDemo } from '@/components/HeroScrollDemo'
 describe('M2 Visual UI Kit & Components Live Test', () => {
   it('renders IconFolder component with accessible title and tags', () => {
     const testIcons = [
-      { id: '1', title: 'Figma', icon: '/assets/icon1.png' },
-      { id: '2', title: 'Higgsfield', icon: '/assets/icon2.png' },
+      { label: 'Figma', src: '/assets/icon1.png' },
+      { label: 'Higgsfield', src: '/assets/icon2.png' },
     ];
 
     render(
