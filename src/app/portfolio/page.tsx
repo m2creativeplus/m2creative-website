@@ -133,6 +133,64 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        {/* Verified Visual Identity & Institutional Production Archive */}
+        <section className="py-16 px-8 max-w-7xl mx-auto border-t border-m2-border">
+          <div className="mb-10">
+            <p className="font-mono text-xs text-m2-gold uppercase tracking-widest mb-2">
+              VERIFIED CREATIVE & INSTITUTIONAL ARTWORK
+            </p>
+            <h2 className="font-heading text-3xl font-bold text-white">
+              Approved Portfolio Artifacts
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {[
+              {
+                title: "Somaliland National Printing Agency — Stationery & Corporate Identity",
+                client: "Somaliland National Printing Agency (SNPA)",
+                category: "Corporate Stationery & Institutional Branding",
+                image: "/portfolio/stationery-npa.png",
+              },
+              {
+                title: "Somaliland MDA Visual Identity Matrix",
+                client: "Ministries, Departments & Agencies (Republic of Somaliland)",
+                category: "Institutional Visual Identity",
+                image: "/portfolio/somaliland-mda-logos.png",
+              },
+              {
+                title: "Civil Service Commission — Spatial & Brand System",
+                client: "Somaliland Civil Service Commission (CSC)",
+                category: "Government Visual Communication",
+                image: "/portfolio/csc-mockup.png",
+              },
+              {
+                title: "M2 Institutional Media & Transformation System",
+                client: "M2 Creative & Consulting",
+                category: "Corporate Identity & Brand Architecture",
+                image: "/portfolio/institutional-media-kit.png",
+              },
+            ].map((item) => (
+              <div key={item.title} className="panel-solid border border-m2-border overflow-hidden">
+                <div className="aspect-[16/10] bg-m2-void overflow-hidden border-b border-m2-border">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-6">
+                  <p className="font-mono text-[10px] text-m2-gold uppercase tracking-widest mb-2">
+                    {item.category}
+                  </p>
+                  <h3 className="font-heading text-lg font-bold text-white mb-1">{item.title}</h3>
+                  <p className="text-sm text-m2-text-muted">{item.client}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Global Dispatch */}
         <section className="py-24 border-t border-m2-border bg-m2-void">
           <div className="max-w-3xl mx-auto px-6 text-center">

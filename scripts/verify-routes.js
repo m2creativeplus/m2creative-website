@@ -1,64 +1,47 @@
 /* eslint-disable */
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
-const exportDir = path.join(__dirname, '..', 'out');
+const nextAppDir = path.join(__dirname, "..", ".next", "server", "app");
+const outDir = path.join(__dirname, "..", "out");
 
 console.log("=========================================");
-console.log("🚦 M2 QA: Post-Build Route Verification");
+console.log("M2 QA: Post-Build Route Verification");
 console.log("=========================================");
 
-if (!fs.existsSync(exportDir)) {
-  console.error("❌ FATAL: out directory not found.");
-  console.error("💡 You must run 'npm run build' before verifying the static export.");
+const targetDir = fs.existsSync(nextAppDir) ? nextAppDir : outDir;
+const isSsrBuild = targetDir === nextAppDir;
+
+if (!fs.existsSync(targetDir)) {
+  console.error("FATAL: Neither .next/server/app nor out directory found. Run 'npm run build' first.");
   process.exit(1);
 }
 
-function traverseDir(dir, fileList = []) {
-  const files = fs.readdirSync(dir);
-  for (const file of files) {
-    const stat = fs.statSync(path.join(dir, file));
-    if (stat.isDirectory()) {
-      fileList = traverseDir(path.join(dir, file), fileList);
-    } else {
-      if (file.endsWith('.html') || file.endsWith('.json')) {
-        fileList.push(path.join(dir, file));
-      }
-    }
+const expectedRoutes = ["", "about", "what-we-do", "services", "products", "portfolio", "contact"];
+const missingRoutes = expectedRoutes.filter((route) => {
+  if (isSsrBuild) {
+    if (!route) return !fs.existsSync(path.join(targetDir, "page.js")) && !fs.existsSync(path.join(targetDir, "index.html"));
+    return !fs.existsSync(path.join(targetDir, route, "page.js")) && !fs.existsSync(path.join(targetDir, `${route}.html`));
   }
-  return fileList;
-}
+  if (!route) return !fs.existsSync(path.join(targetDir, "index.html"));
+  return !fs.existsSync(path.join(targetDir, `${route}.html`)) && !fs.existsSync(path.join(targetDir, route, "index.html"));
+});
 
-try {
-  const builtFiles = traverseDir(exportDir);
-  if (builtFiles.length === 0) {
-    console.error("❌ QA Failed: No built routes found in out directory.");
-    process.exit(1);
-  }
-
-  const htmlRoutes = builtFiles.filter(f => f.endsWith('.html')).length;
-  const jsonRoutes = builtFiles.filter(f => f.endsWith('.json')).length;
-  const expectedRoutes = ['', 'about', 'services', 'products', 'portfolio', 'contact'];
-  const missingRoutes = expectedRoutes.filter(route => {
-    if (!route) return !fs.existsSync(path.join(exportDir, 'index.html'));
-    const flatFile = path.join(exportDir, `${route}.html`);
-    const dirIndex = path.join(exportDir, route, 'index.html');
-    return !fs.existsSync(flatFile) && !fs.existsSync(dirIndex);
-  });
-
-  if (missingRoutes.length > 0) {
-    console.error(`❌ QA Failed: Missing expected routes: ${missingRoutes.join(', ')}`);
-    process.exit(1);
-  }
-
-  console.log(`✅ QA Passed: Build generated successfully.`);
-  console.log(`   - HTML Routes verified: ${htmlRoutes}`);
-  console.log(`   - Data Routes verified: ${jsonRoutes}`);
-  console.log(`   - Total Assets checked: ${builtFiles.length}`);
-  console.log("🚀 Code is clean. Ready for secure deployment.");
-  process.exit(0);
-} catch (error) {
-  console.error("❌ QA Failed: Error traversing build directory.");
-  console.error(error);
+if (missingRoutes.length > 0) {
+  console.error(`QA Failed: Missing expected routes in ${path.basename(targetDir)}: ${missingRoutes.join(", ")}`);
   process.exit(1);
 }
+
+let artifactCount = 0;
+function countFiles(dir) {
+  for (const entry of fs.readdirSync(dir)) {
+    const full = path.join(dir, entry);
+    const stat = fs.statSync(full);
+    if (stat.isDirectory()) countFiles(full);
+    else if (entry.endsWith(".html") || entry.endsWith(".js") || entry.endsWith(".json")) artifactCount++;
+  }
+}
+countFiles(targetDir);
+
+console.log(`QA Passed (${isSsrBuild ? "SSR .next/server/app" : "Static out"}): ${expectedRoutes.length} required routes verified, ${artifactCount} build artifacts checked.`);
+process.exit(0);

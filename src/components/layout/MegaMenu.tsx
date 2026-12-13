@@ -18,7 +18,7 @@ const pillars = {
     description: "Architecting national digital identity and legislative motherboards.",
     featured: {
       title: "Guurti Portal",
-      image: "/images/projects/guurti.jpg",
+      image: "/images/epd-architecture.png",
       label: "Legislative Digitalization"
     },
     links: [
@@ -32,7 +32,7 @@ const pillars = {
     description: "Building the engine rooms of modern government and enterprise.",
     featured: {
       title: "Smart School SMS",
-      image: "/images/products/smart-school.jpg",
+      image: "/images/smart-school-dashboard.png",
       label: "Institutional SaaS"
     },
     links: [
@@ -46,8 +46,8 @@ const pillars = {
     description: "Strategic consulting for digital age governance and transparency.",
     featured: {
       title: "SNPA Modernization",
-      image: "/images/projects/snpa.jpg",
-      label: "ISO Compliance"
+      image: "/portfolio/stationery-npa.png",
+      label: "Institutional Branding & Print"
     },
     links: [
       { label: "Policy Digitization", href: "/services" },
@@ -59,7 +59,7 @@ const pillars = {
     description: "Visual diplomacy and institutional trust branding.",
     featured: {
       title: "M2 Brand Kit",
-      image: "/images/branding/m2.jpg",
+      image: "/portfolio/institutional-media-kit.png",
       label: "Design as Policy"
     },
     links: [

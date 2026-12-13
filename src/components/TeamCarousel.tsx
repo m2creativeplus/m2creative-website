@@ -26,14 +26,14 @@ const teamMembers: TeamCard[] = [
     role: "Technology",
     title: "Applied AI & GovTech",
     description: "Digital government platforms, sovereign data architectures, and automated intelligence pipelines.",
-    image: "/images/m2_team_field_research.jpg",
+    image: "/images/epd-architecture.png",
   },
   {
     id: 3,
     role: "Creative Consulting",
     title: "M2 Creative & Consulting",
     description: "Strategy, technology, research, and institutional design — unified under one sovereign standard.",
-    image: "/images/m2_collaborative_discussion.jpg",
+    image: "/portfolio/institutional-media-kit.png",
     isFeatured: true,
   },
   {
@@ -41,14 +41,14 @@ const teamMembers: TeamCard[] = [
     role: "Intelligence",
     title: "Research & Analytics",
     description: "Empirical evidence, economic modeling, and tender intelligence across Somaliland.",
-    image: "/images/m2_office_professionals.jpg",
+    image: "/images/m2_saip_mockup.jpg",
   },
   {
     id: 5,
     role: "Civic Systems",
     title: "Institutional Governance",
     description: "Public administration modernization, legislative archival, and civil service systems.",
-    image: "/images/m2_team_field_research.jpg",
+    image: "/portfolio/somaliland-mda-logos.png",
   },
 ];
 

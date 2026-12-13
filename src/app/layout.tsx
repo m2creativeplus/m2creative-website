@@ -1,16 +1,36 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Poppins, JetBrains_Mono } from "next/font/google";
 import { companyInfo } from "@/lib/company";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-heading" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-heading",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(companyInfo.url),
-  title: "M2 Creative & Consulting | Strategy, Research & Project Development",
+  title: {
+    default: "M2 Creative & Consulting | Strategy & Research Somaliland",
+    template: "%s | M2 Creative & Consulting",
+  },
   description: companyInfo.description,
-  keywords: "M2 Creative & Consulting, Somaliland, strategy, project development, research, GovTech, institutional architecture",
+  keywords: [
+    "M2 Creative & Consulting",
+    "Somaliland consulting",
+    "strategy advisory Hargeisa",
+    "institutional development",
+    "GovTech Somaliland",
+    "research and intelligence",
+  ],
+  alternates: {
+    canonical: companyInfo.url,
+  },
   icons: {
     icon: [
       { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -22,8 +42,8 @@ export const metadata: Metadata = {
   },
   manifest: "/manifest.json",
   openGraph: {
-    title: "M2 Creative & Consulting",
-    description: companyInfo.tagline,
+    title: "M2 Creative & Consulting | Strategy & Research Somaliland",
+    description: companyInfo.description,
     type: "website",
     locale: "en_US",
     url: companyInfo.url,
@@ -33,13 +53,13 @@ export const metadata: Metadata = {
         url: "/assets/brand/m2_linkedin_gold_premium_1768684564552.png",
         width: 1200,
         height: 630,
-        alt: "M2 Creative Premium Banner",
+        alt: "M2 Creative & Consulting Brand Banner",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "M2 Creative & Consulting",
+    title: "M2 Creative & Consulting | Strategy & Research Somaliland",
     description: companyInfo.tagline,
     images: ["/assets/brand/m2_twitter_gold_premium_1768685555828.png"],
   },
@@ -49,7 +69,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": `${companyInfo.url}/#organization`,
       "name": companyInfo.name,
       "url": companyInfo.url,
@@ -57,18 +77,26 @@ const jsonLd = {
       "sameAs": Object.values(companyInfo.social),
       "email": companyInfo.email,
       "foundingDate": companyInfo.founded.toString(),
-      "areaServed": "Somaliland",
-      "knowsAbout": ["Strategic Consulting", "GovTech", "Institutional Branding", "Project Development", "Research"],
+      "areaServed": "Republic of Somaliland",
+      "knowsAbout": [
+        "Strategy & Advisory",
+        "Research & Intelligence",
+        "Government & Institutional Development",
+        "Digital Transformation & GovTech",
+        "Creative Direction & Branding",
+      ],
       "founder": {
         "@type": "Person",
-        "name": "Eng. Mahmoud Mohamed Awaleh"
+        "@id": `${companyInfo.personalUrl}/#person`,
+        "name": "Mahmoud Mohamed Awaleh",
+        "url": companyInfo.personalUrl,
       },
       "description": companyInfo.description,
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Hargeisa",
-        "addressCountry": "Republic of Somaliland"
-      }
+        "addressCountry": "Republic of Somaliland",
+      },
     },
     {
       "@type": "WebSite",
@@ -76,10 +104,10 @@ const jsonLd = {
       "url": companyInfo.url,
       "name": companyInfo.name,
       "publisher": {
-        "@id": `${companyInfo.url}/#organization`
-      }
-    }
-  ]
+        "@id": `${companyInfo.url}/#organization`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -88,7 +116,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

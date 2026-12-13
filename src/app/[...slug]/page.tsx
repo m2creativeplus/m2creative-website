@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import MainLayout from "@/components/layout/MainLayout";
 import { companyInfo } from "@/lib/company";
 
 const routeGroups = {
@@ -30,7 +31,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
   const { slug } = await params;
   const title = toTitle(slug.at(-1) ?? "M2 Creative");
-  return { title: `${title} | ${companyInfo.name}`, description: `${title} from ${companyInfo.name}. ${companyInfo.description}` };
+  return {
+    title: `${title} | ${companyInfo.name}`,
+    description: `${title} from ${companyInfo.name}. ${companyInfo.description}`,
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function RoutedPage({ params }: { params: Promise<{ slug: string[] }> }) {
@@ -41,6 +46,7 @@ export default async function RoutedPage({ params }: { params: Promise<{ slug: s
   const intro = group?.intro ?? "Clear information for people making important decisions.";
 
   return (
+    <MainLayout>
     <div className="min-h-[70vh] bg-m2-obsidian px-6 py-16 text-white sm:px-10 lg:px-16 lg:py-24">
       <div className="mx-auto max-w-[1200px]">
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
@@ -64,5 +70,6 @@ export default async function RoutedPage({ params }: { params: Promise<{ slug: s
         </div>
       </div>
     </div>
+    </MainLayout>
   );
 }

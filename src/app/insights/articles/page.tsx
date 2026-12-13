@@ -11,7 +11,7 @@ export default function ArticlesPage() {
       date: "May 15, 2024",
       readTime: "5 min read",
       category: "Artificial Intelligence",
-      image: "/images/blog/gemini-design.jpg"
+      image: "/images/blog/ai-gemini-cover.jpeg"
     },
     {
       id: "government-communication-digital-age",
@@ -20,7 +20,7 @@ export default function ArticlesPage() {
       date: "April 22, 2024",
       readTime: "8 min read",
       category: "Institutional Governance",
-      image: "/images/blog/gov-comms.jpg"
+      image: "/portfolio/somaliland-mda-logos.png"
     },
     {
       id: "gemini-creative-exploration",
@@ -29,7 +29,7 @@ export default function ArticlesPage() {
       date: "March 10, 2024",
       readTime: "6 min read",
       category: "Creative Strategy",
-      image: "/images/blog/ai-exploration.jpg"
+      image: "/images/blog/gemini-share-screenshot.jpeg"
     }
   ];
 

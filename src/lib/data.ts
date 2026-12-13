@@ -123,7 +123,7 @@ export const products = [
     statusColor: "green",
     description:
       "Vehicle Workshop Management System. Digital job cards, live inventory tracking, customer portal, and mechanic analytics.",
-    tech: ["Next.js", "Supabase", "TypeScript"],
+    tech: ["Next.js", "PostgreSQL", "TypeScript"],
     revenue: "Operational Clarity",
   },
   {
@@ -143,7 +143,7 @@ export const products = [
     statusColor: "purple",
     description:
       "A moving billboard platform concept for connecting brands with transit-based campaigns.",
-    tech: ["React Native", "Supabase", "GPS"],
+    tech: ["React Native", "PostgreSQL", "GPS"],
     revenue: "High-Visibility Reach",
   },
   {
@@ -342,8 +342,8 @@ export const navLinks = [
 ];
 
 export const techStack = [
-  { category: "Frontend", items: ["Next.js 15", "React 19", "TypeScript", "TailwindCSS v4"] },
-  { category: "Backend", items: ["Convex", "Supabase", "PostgreSQL", "Node.js"] },
+  { category: "Frontend", items: ["Next.js 16", "React 19", "TypeScript", "TailwindCSS v4"] },
+  { category: "Backend", items: ["Convex", "PostgreSQL", "Node.js"] },
   { category: "AI/ML", items: ["Gemini", "GPT-4", "Claude", "Ollama"] },
   { category: "Design", items: ["Figma", "Adobe Suite", "Framer Motion", "shadcn/ui"] },
   { category: "Deploy", items: ["Vercel", "GitHub Actions", "Docker"] },

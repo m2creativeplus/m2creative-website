@@ -51,7 +51,7 @@ export default function ContactContent() {
 
     if (!mailWindow) {
       setFormState("idle");
-      setError("Your email app could not be opened. Please email us directly at hello@m2creativeconsultancy.com");
+      setError(`Your email app could not be opened. Please email us directly at ${siteConfig.email}`);
       return;
     }
 
