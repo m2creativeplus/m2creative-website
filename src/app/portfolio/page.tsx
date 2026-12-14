@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Portfolio | M2 Creative & Consulting",
   description: "Explore selected M2 engagements across institutional change, research and digital delivery.",
 };
+import Image from "next/image";
 import Link from "next/link";
 import MainLayout from "@/components/layout/MainLayout";
 import { caseStudies } from "@/lib/data";
@@ -171,12 +172,12 @@ export default function PortfolioPage() {
               },
             ].map((item) => (
               <div key={item.title} className="panel-solid border border-m2-border overflow-hidden">
-                <div className="aspect-[16/10] bg-m2-void overflow-hidden border-b border-m2-border">
-                  <img
+                <div className="relative aspect-[16/10] bg-m2-void overflow-hidden border-b border-m2-border">
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
+                    fill
+                    className="object-cover"
                   />
                 </div>
                 <div className="p-6">
