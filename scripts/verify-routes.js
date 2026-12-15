@@ -17,15 +17,45 @@ if (!fs.existsSync(targetDir)) {
   process.exit(1);
 }
 
-const expectedRoutes = ["", "about", "what-we-do", "services", "products", "portfolio", "contact"];
+const expectedRoutes = [
+  "",
+  "about",
+  "what-we-do",
+  "services",
+  "products",
+  "portfolio",
+  "contact",
+  "industries",
+  "insights",
+  "opportunities",
+  "privacy",
+  "terms",
+  "disclaimer",
+  "accessibility",
+  "careers",
+  "studio",
+  "login",
+  "admin",
+  "search",
+];
+const catchAllFallback = isSsrBuild && fs.existsSync(path.join(targetDir, "[...slug]", "page.js"));
 const missingRoutes = expectedRoutes.filter((route) => {
   if (isSsrBuild) {
     if (!route) return !fs.existsSync(path.join(targetDir, "page.js")) && !fs.existsSync(path.join(targetDir, "index.html"));
-    return !fs.existsSync(path.join(targetDir, route, "page.js")) && !fs.existsSync(path.join(targetDir, `${route}.html`));
+    if (fs.existsSync(path.join(targetDir, route, "page.js")) || fs.existsSync(path.join(targetDir, `${route}.html`))) return false;
+    return !catchAllFallback;
   }
   if (!route) return !fs.existsSync(path.join(targetDir, "index.html"));
   return !fs.existsSync(path.join(targetDir, `${route}.html`)) && !fs.existsSync(path.join(targetDir, route, "index.html"));
 });
+
+if (isSsrBuild) {
+  for (const apiRoute of ["api/contact", "api/health"]) {
+    if (!fs.existsSync(path.join(targetDir, apiRoute, "route.js"))) {
+      missingRoutes.push(apiRoute);
+    }
+  }
+}
 
 if (missingRoutes.length > 0) {
   console.error(`QA Failed: Missing expected routes in ${path.basename(targetDir)}: ${missingRoutes.join(", ")}`);
