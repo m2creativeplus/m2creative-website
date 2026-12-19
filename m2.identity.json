@@ -1,0 +1,35 @@
+{
+  "standard": "M2-UDIS v1.0",
+  "organization": {
+    "id": "M2-ORG-001",
+    "name": "M2 Creative & Consulting",
+    "shortName": "M2",
+    "namespace": "M2CC",
+    "creatorInitials": "MMA",
+    "founder": "Mahmoud Mohamed Awaleh",
+    "location": "Hargeisa, Republic of Somaliland",
+    "founded": "2015",
+    "officialDomain": "https://m2creativeconsultancy.com",
+    "businessEmail": "consulting@m2creativeconsultancy.com",
+    "entityId": "https://m2creativeconsultancy.com/#organization"
+  },
+  "project": {
+    "id": "M2-PRJ-M2CC-WEB",
+    "softwareId": "M2-SW-M2CC-WEB",
+    "title": "M2 Creative & Consulting — Official Web Platform",
+    "version": "2.1.0",
+    "status": "ACTIVE",
+    "copyrightOwner": "M2 Creative & Consulting",
+    "copyrightStartYear": 2015,
+    "attribution": "Designed and developed by M2 Creative & Consulting."
+  },
+  "brandTokens": {
+    "obsidian": "#09090b",
+    "obsidianElevated": "#111111",
+    "void": "#18181b",
+    "goldPrimary": "#C9A84C",
+    "goldWarm": "#D4AF37",
+    "goldBorder": "#b78327",
+    "inkLight": "#fafafa"
+  }
+}

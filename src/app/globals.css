@@ -1,17 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-m2-obsidian: #111111;
-  --color-m2-void: #1F1F1F;
-  --color-m2-gold: #D4AF37;
-  --color-m2-gold-light: #E2C35A;
+  --color-m2-obsidian: #09090b;
+  --color-m2-void: #141417;
+  --color-m2-gold: #C9A84C;
+  --color-m2-gold-light: #e2b65d;
+  --color-m2-gold-muted: #b78327;
   --color-m2-green: #0F7C38;
   --color-m2-crimson: #D21034;
-  --color-m2-white: #FFFFFF;
+  --color-m2-white: #fafafa;
   --color-m2-warm: #F5F3EF;
   --color-m2-text-muted: #B8B8B8;
-  --color-m2-border: #343434;
-  --color-m2-border-gold: rgba(212, 175, 55, 0.28);
+  --color-m2-border: rgba(255, 255, 255, 0.1);
+  --color-m2-border-gold: rgba(201, 168, 76, 0.32);
 
   --font-heading: var(--font-heading), 'Poppins', sans-serif;
   --font-mono: var(--font-mono), 'JetBrains Mono', monospace;
@@ -57,8 +58,9 @@ body {
   border: 1px solid var(--color-m2-gold);
 }
 
-.panel-glass {
-  background: rgba(10, 10, 10, 0.4);
+.panel-glass,
+.glass {
+  background: rgba(14, 14, 18, 0.68);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);

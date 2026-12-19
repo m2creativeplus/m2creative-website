@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Search } from "lucide-react";
 import M2Logo from "@/components/M2Logo";
 
 const navItems = [
@@ -46,6 +46,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const pathname = usePathname();
+  const navRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -53,10 +54,35 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => { setIsOpen(false); setActiveDropdown(null); }, [pathname]);
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveDropdown(null);
+        setIsOpen(false);
+      }
+    };
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setActiveDropdown(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+    setActiveDropdown(null);
+  }, [pathname]);
 
   return (
     <nav
+      ref={navRef}
+      aria-label="Primary Navigation"
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 border-b ${
         scrolled
           ? "bg-[#09090b]/95 border-white/10 shadow-[0_1px_30px_rgba(0,0,0,0.45)] backdrop-blur-2xl py-4"
@@ -69,65 +95,104 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-8">
-          {navItems.map((item) => (
-            <div
-              key={item.label}
-              className="relative"
-              onMouseEnter={() => setActiveDropdown(item.label)}
-              onMouseLeave={() => setActiveDropdown(null)}
-            >
-              <Link
-                href={item.href}
-                className={`flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors ${
-                  pathname.startsWith(item.href) && item.href !== "/"
-                    ? "text-[#b78327]"
-                    : "text-white/60 hover:text-white"
-                }`}
+        <div className="hidden lg:flex items-center gap-7">
+          {navItems.map((item) => {
+            const isExpanded = activeDropdown === item.label;
+            const menuId = `nav-submenu-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+            return (
+              <div
+                key={item.label}
+                className="relative flex items-center gap-1"
+                onMouseEnter={() => item.children && setActiveDropdown(item.label)}
+                onMouseLeave={() => item.children && setActiveDropdown(null)}
               >
-                {item.label}
-                {item.children && <ChevronDown size={12} className="mt-0.5" />}
-              </Link>
-
-              {item.children && activeDropdown === item.label && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute top-full left-0 pt-4 min-w-[240px] z-50"
+                <Link
+                  href={item.href}
+                  className={`flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors ${
+                    pathname.startsWith(item.href) && item.href !== "/"
+                      ? "text-[#C9A84C]"
+                      : "text-white/65 hover:text-white"
+                  }`}
                 >
-                  <div className="bg-[#0f1113] border border-white/10 py-2 shadow-2xl">
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        className="block px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55 hover:text-white hover:bg-white/5 transition-colors"
-                      >
-                        {child.label}
-                      </Link>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </div>
-          ))}
+                  {item.label}
+                </Link>
+                {item.children && (
+                  <button
+                    type="button"
+                    aria-label={`Toggle ${item.label} submenu`}
+                    aria-expanded={isExpanded}
+                    aria-controls={menuId}
+                    onClick={() => setActiveDropdown(isExpanded ? null : item.label)}
+                    className="text-white/55 hover:text-[#C9A84C] p-1 transition-colors"
+                  >
+                    <ChevronDown
+                      size={12}
+                      className={`transition-transform duration-150 ${isExpanded ? "rotate-180 text-[#C9A84C]" : ""}`}
+                    />
+                  </button>
+                )}
+
+                {item.children && isExpanded && (
+                  <motion.div
+                    id={menuId}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="absolute top-full left-0 pt-4 min-w-[240px] z-50"
+                  >
+                    <div className="bg-[#0f1113] border border-white/10 py-2 shadow-2xl">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          className="block px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/60 hover:text-white hover:bg-white/5 transition-colors"
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </div>
+            );
+          })}
+          <Link
+            href="/search"
+            aria-label="Search M2 Creative & Consulting"
+            className={`p-2 border border-white/10 hover:border-[#C9A84C] transition-colors ${
+              pathname === "/search" ? "text-[#C9A84C] border-[#C9A84C]" : "text-white/65 hover:text-white"
+            }`}
+          >
+            <Search size={15} />
+          </Link>
           <Link
             href="/contact"
-            className="ml-2 inline-flex items-center gap-2 bg-[#b78327] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#09090b] hover:bg-[#e2b65d] transition-colors"
+            className="inline-flex items-center gap-2 bg-[#C9A84C] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#09090b] hover:bg-[#e2b65d] transition-colors"
           >
             Talk to M2
           </Link>
         </div>
 
         {/* Mobile Toggle */}
-        <button
-          aria-label={isOpen ? "Close navigation" : "Open navigation"}
-          className="lg:hidden text-white p-1"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex lg:hidden items-center gap-3">
+          <Link
+            href="/search"
+            aria-label="Search site"
+            className="text-white/75 hover:text-[#C9A84C] p-1.5"
+          >
+            <Search size={20} />
+          </Link>
+          <button
+            type="button"
+            aria-label={isOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={isOpen}
+            className="text-white p-1"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}
@@ -143,7 +208,7 @@ export default function Navbar() {
               <div key={item.label}>
                 <Link
                   href={item.href}
-                  className="block text-base font-bold uppercase tracking-widest text-white hover:text-[#b78327] transition-colors py-2"
+                  className="block text-base font-bold uppercase tracking-widest text-white hover:text-[#C9A84C] transition-colors py-2"
                 >
                   {item.label}
                 </Link>
@@ -153,7 +218,7 @@ export default function Navbar() {
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="text-xs font-semibold uppercase tracking-widest text-white/50 hover:text-white py-1.5 transition-colors"
+                        className="text-xs font-semibold uppercase tracking-widest text-white/55 hover:text-white py-1.5 transition-colors"
                       >
                         {child.label}
                       </Link>
@@ -163,8 +228,14 @@ export default function Navbar() {
               </div>
             ))}
             <Link
+              href="/search"
+              className="text-base font-bold uppercase tracking-widest text-white/80 hover:text-[#C9A84C] transition-colors py-2"
+            >
+              Search Directory
+            </Link>
+            <Link
               href="/contact"
-              className="mt-4 inline-flex items-center justify-center bg-[#b78327] px-6 py-4 text-sm font-bold uppercase tracking-widest text-[#09090b]"
+              className="mt-2 inline-flex items-center justify-center bg-[#C9A84C] px-6 py-4 text-sm font-bold uppercase tracking-widest text-[#09090b]"
             >
               Talk to M2
             </Link>
