@@ -34,40 +34,29 @@ export default function ContactContent() {
     message: "",
   });
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setFormState("preparing");
     setError(null);
 
-    const parts = formData.name.trim().split(/\s+/);
-    const firstName = parts[0] || "";
-    const lastName = parts.slice(1).join(" ") || "-";
+    const subject = encodeURIComponent(`[M2 Inquiry] ${formData.interest} — ${formData.organization || formData.name}`);
+    const body = encodeURIComponent(
+      `Full Name: ${formData.name}\nOrganization: ${formData.organization}\nEmail: ${formData.email}\nPhone / WhatsApp: ${formData.phone}\nCountry / Location: ${formData.country}\nArea of Interest: ${formData.interest}\n\nMessage:\n${formData.message}`
+    );
+    const mailWindow = window.open(
+      `mailto:${siteConfig.email}?subject=${subject}&body=${body}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          firstName,
-          lastName,
-          email: formData.email,
-          phone: formData.phone,
-          subject: `[M2 Inquiry] ${formData.interest || "General"} — ${formData.organization || formData.name}`,
-          message: `Organization: ${formData.organization || "N/A"}\nCountry: ${formData.country || "N/A"}\n\n${formData.message}`,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        setFormState("idle");
-        setError(data.error || `Submission failed. Please email us directly at ${siteConfig.email}`);
-        return;
-      }
-      setFormData({ name: "", organization: "", email: "", phone: "", country: "", interest: "", message: "" });
-      setFormState("prepared");
-    } catch {
+    if (!mailWindow) {
       setFormState("idle");
-      setError(`Network error. Please email us directly at ${siteConfig.email}`);
+      setError(`Your email app could not be opened. Please email us directly at ${siteConfig.email}`);
+      return;
     }
+
+    setFormData({ name: "", organization: "", email: "", phone: "", country: "", interest: "", message: "" });
+    setFormState("prepared");
   };
 
   const inputClasses =
