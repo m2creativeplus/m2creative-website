@@ -1,24 +1,68 @@
 import { MetadataRoute } from "next";
 import { companyInfo } from "@/lib/company";
+import { editorialArticles } from "@/lib/editorial";
+import { coreStaticRoutes, routeGroups, specialPages } from "@/lib/routes";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = companyInfo.url;
-  const lastModified = new Date("2026-12-14T00:00:00Z");
+  const lastModified = new Date("2026-12-20T00:00:00Z");
 
-  return [
-    { url: baseUrl, lastModified, changeFrequency: "weekly", priority: 1.0 },
-    { url: `${baseUrl}/about`, lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/what-we-do`, lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/services`, lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${baseUrl}/industries`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/portfolio`, lastModified, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${baseUrl}/portfolio/moad-audit`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/products`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/insights/articles`, lastModified, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${baseUrl}/insights/case-studies`, lastModified, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/studio`, lastModified, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/contact`, lastModified, changeFrequency: "yearly", priority: 0.8 },
-  ];
+  const entries = new Map<string, MetadataRoute.Sitemap[number]>();
+
+  for (const route of coreStaticRoutes) {
+    const url = `${baseUrl}${route.path}`;
+    entries.set(url, {
+      url,
+      lastModified,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
+    });
+  }
+
+  for (const [group, config] of Object.entries(routeGroups)) {
+    const groupUrl = `${baseUrl}/${group}`;
+    if (!entries.has(groupUrl)) {
+      entries.set(groupUrl, {
+        url: groupUrl,
+        lastModified,
+        changeFrequency: "monthly",
+        priority: 0.75,
+      });
+    }
+    for (const child of config.children) {
+      const childUrl = `${baseUrl}/${group}/${child}`;
+      if (!entries.has(childUrl)) {
+        entries.set(childUrl, {
+          url: childUrl,
+          lastModified,
+          changeFrequency: "monthly",
+          priority: 0.65,
+        });
+      }
+    }
+  }
+
+  for (const slug of Object.keys(specialPages)) {
+    const specialUrl = `${baseUrl}/${slug}`;
+    entries.set(specialUrl, {
+      url: specialUrl,
+      lastModified,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    });
+  }
+
+  for (const article of editorialArticles) {
+    const articleUrl = `${baseUrl}/insights/articles/${article.slug}`;
+    entries.set(articleUrl, {
+      url: articleUrl,
+      lastModified: new Date(article.date),
+      changeFrequency: "monthly",
+      priority: 0.75,
+    });
+  }
+
+  return Array.from(entries.values());
 }

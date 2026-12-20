@@ -1,75 +1,178 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import MainLayout from "@/components/layout/MainLayout";
 import { companyInfo } from "@/lib/company";
+import { routeGroups, specialPages } from "@/lib/routes";
 
-const routeGroups = {
-  about: { label: "About", intro: "The people, principles and capabilities behind M2.", children: ["our-story", "mission-vision-values", "our-approach", "leadership", "capabilities", "partners", "faq"] },
-  services: { label: "Services", intro: "Evidence-led support for institutions, investors and ambitious operators.", children: ["strategy-advisory", "research-intelligence", "government-advisory", "project-development", "investment-readiness", "digital-transformation", "communications-branding", "training-capacity-building"] },
-  sectors: { label: "Sectors", intro: "Context-aware intelligence for the systems shaping Somaliland’s next chapter.", children: ["water", "energy", "infrastructure", "transport", "ports-logistics", "agriculture", "livestock", "fisheries", "mining", "telecommunications", "fintech-banking", "digital-government", "governance", "trade-investment", "education", "health", "climate-environment", "tourism", "sme-development"] },
-  projects: { label: "Projects", intro: "Selected work across institutional change, research and digital delivery.", children: ["case-studies", "portfolio"] },
-  insights: { label: "Insights", intro: "Ideas and evidence for people making consequential decisions.", children: ["articles", "research", "briefs", "opinion", "podcasts"] },
-  reports: { label: "Reports", intro: "Structured intelligence made ready for the room where decisions happen.", children: ["research-reports", "sector-reports", "policy-reports", "annual-reports"] },
-  resources: { label: "Resources", intro: "Practical tools, guides and downloads from the M2 practice.", children: ["templates", "guides", "tools", "downloads"] },
-  opportunities: { label: "Opportunities", intro: "Connect capital, capability and the projects that matter.", children: ["investment", "tenders", "donors", "partnerships"] },
-} as const;
+const toTitle = (value: string) =>
+  value
+    .split("-")
+    .map((word) => (word ? word[0].toUpperCase() + word.slice(1) : ""))
+    .join(" ");
 
-const specialPages = ["privacy", "terms", "cookie-policy", "accessibility", "partners"];
-const toTitle = (value: string) => value.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" ");
+export const dynamicParams = false;
 
 export function generateStaticParams() {
+  const staticTopLevelOwners = new Set(["about", "services", "industries"]);
   return [
     ...Object.entries(routeGroups).flatMap(([group, config]) => [
-      { slug: [group] },
+      ...(staticTopLevelOwners.has(group) ? [] : [{ slug: [group] }]),
       ...config.children.map((child) => ({ slug: [group, child] })),
     ]),
-    ...specialPages.map((slug) => ({ slug: [slug] })),
+    ...Object.keys(specialPages).map((slug) => ({ slug: [slug] })),
   ];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
   const { slug } = await params;
-  const title = toTitle(slug.at(-1) ?? "M2 Creative");
+  const fullPath = `/${slug.join("/")}`;
+  const special = slug.length === 1 ? specialPages[slug[0]] : undefined;
+  const title = special ? special.title : toTitle(slug.at(-1) ?? "M2 Creative");
+
   return {
     title: `${title} | ${companyInfo.name}`,
-    description: `${title} from ${companyInfo.name}. ${companyInfo.description}`,
-    robots: { index: false, follow: true },
+    description: special ? special.summary : `${title} from ${companyInfo.name}. ${companyInfo.description}`,
+    alternates: { canonical: `${companyInfo.url}${fullPath}` },
+    robots: { index: true, follow: true },
   };
 }
 
-export default async function RoutedPage({ params }: { params: Promise<{ slug: string[] }> }) {
+export default async function RoutedPage({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}) {
   const { slug } = await params;
-  const group = routeGroups[slug[0] as keyof typeof routeGroups];
-  const sectionLabel = group?.label ?? "M2 Practice";
-  const title = toTitle(slug.at(-1) ?? "M2 Creative");
-  const intro = group?.intro ?? "Clear information for people making important decisions.";
+  const special = slug.length === 1 ? specialPages[slug[0]] : undefined;
+  const group = routeGroups[slug[0]];
+
+  if (!special) {
+    if (!group) notFound();
+    if (slug.length === 2 && !group.children.includes(slug[1])) notFound();
+    if (slug.length > 2) notFound();
+  }
+
+  const sectionLabel = special ? special.sectionLabel : group.label;
+  const title = special ? special.title : toTitle(slug.at(-1) ?? group.label);
+  const intro = special ? special.summary : group.intro;
+  const siblingLinks = !special && group ? group.children : [];
 
   return (
     <MainLayout>
-    <div className="min-h-[70vh] bg-m2-obsidian px-6 py-16 text-white sm:px-10 lg:px-16 lg:py-24">
-      <div className="mx-auto max-w-[1200px]">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
-          <Link href="/" className="transition hover:text-m2-gold">M2</Link><ChevronRight size={13} /><span>{sectionLabel}</span>
-          {slug.length > 1 && <><ChevronRight size={13} /><span className="text-m2-gold">{title}</span></>}
-        </nav>
-        <div className="mt-16 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <div>
-            <p className="text-telemetry">M2 / {sectionLabel}</p>
-            <h1 className="mt-5 max-w-2xl text-5xl font-semibold leading-[0.98] tracking-[-0.05em] sm:text-7xl">{title}.</h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-white/55">{intro} This page outlines the practice area. Contact M2 to discuss your context, scope and the evidence needed for a useful plan.</p>
-            <Link href="/contact" className="button-primary mt-9 inline-flex items-center gap-3 px-5 py-3 text-sm">Start a conversation <ArrowUpRight size={16} /></Link>
-          </div>
-          <div className="relative min-h-[300px] overflow-hidden border border-white/15 bg-[#0f1113] p-6 sm:p-9">
-            <div className="absolute inset-0 opacity-50 [background-image:linear-gradient(rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:44px_44px]" />
-            <div className="relative z-10 flex h-full flex-col justify-between">
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-white/40"><span>Field note / 0{slug.length}</span><span className="text-m2-gold">Active</span></div>
-              <div className="mt-20"><div className="h-px w-full bg-m2-gold/50" /><div className="mt-4 flex items-end justify-between"><span className="text-4xl font-semibold tracking-[-0.05em] text-white">Clarity</span><span className="font-mono text-xs text-m2-gold">→ capability</span></div></div>
+      <div className="min-h-[75vh] bg-[#09090b] px-6 py-16 text-white sm:px-10 lg:px-16 lg:py-24">
+        <div className="mx-auto max-w-[1200px]">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45"
+          >
+            <Link href="/" className="transition hover:text-[#C9A84C]">
+              M2
+            </Link>
+            <ChevronRight size={13} />
+            <span>{sectionLabel}</span>
+            {slug.length > 1 && (
+              <>
+                <ChevronRight size={13} />
+                <span className="text-[#C9A84C]">{title}</span>
+              </>
+            )}
+          </nav>
+
+          <div className="mt-14 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+            <div>
+              <p className="text-telemetry">M2 // {sectionLabel.toUpperCase()}</p>
+              <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl">
+                {title}
+              </h1>
+              <p className="mt-7 max-w-xl text-lg leading-8 text-white/70">{intro}</p>
+
+              {special ? (
+                <ul className="mt-8 space-y-4 border-t border-white/10 pt-8">
+                  {special.details.map((line) => (
+                    <li key={line} className="flex items-start gap-3 text-sm leading-7 text-white/65">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#C9A84C]" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-6 max-w-xl text-sm leading-7 text-white/55">
+                  Every M2 engagement in {title} pairs field-verified evidence with structured institutional execution tailored to your mandate and timeline.
+                </p>
+              )}
+
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link
+                  href={special ? special.ctaHref : "/contact"}
+                  className="inline-flex items-center gap-2 bg-[#C9A84C] px-6 py-3 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#09090b] hover:bg-[#e2b65d] transition-colors"
+                >
+                  {special ? special.ctaLabel : "Discuss This Practice"}
+                  <ArrowUpRight size={15} />
+                </Link>
+                {!special && group && (
+                  <Link
+                    href={group.highlightHref}
+                    className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-xs font-mono uppercase tracking-[0.16em] text-white/80 hover:border-[#C9A84C] hover:text-white transition-colors"
+                  >
+                    {group.highlightLabel}
+                    <ArrowUpRight size={15} />
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            <div className="relative overflow-hidden border border-white/12 bg-[#141417] p-7 sm:p-9">
+              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-white/45 mb-6">
+                <span>{companyInfo.orgId} {"//"} {companyInfo.namespace}</span>
+                <span className="text-[#C9A84C]">Verified Route</span>
+              </div>
+
+              {siblingLinks.length > 0 ? (
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-[0.18em] text-white/50 mb-4">
+                    {group.label} Directory ({siblingLinks.length})
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {siblingLinks.map((child) => {
+                      const active = slug.at(-1) === child;
+                      const href = `/${slug[0]}/${child}`;
+                      return (
+                        <Link
+                          key={child}
+                          href={href}
+                          className={`px-3.5 py-2.5 text-xs font-mono border transition-colors ${
+                            active
+                              ? "border-[#C9A84C] bg-[#C9A84C]/10 text-[#C9A84C]"
+                              : "border-white/10 bg-[#09090b] text-white/65 hover:border-white/30 hover:text-white"
+                          }`}
+                        >
+                          {toTitle(child)}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  <div className="h-px w-full bg-[#C9A84C]/40" />
+                  <p className="text-xs font-mono text-white/55 leading-relaxed">
+                    Governance Standard: {companyInfo.standard}. Official contact:{" "}
+                    <a href={`mailto:${companyInfo.email}`} className="text-[#C9A84C] hover:underline">
+                      {companyInfo.email}
+                    </a>
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </div>
-    </div>
     </MainLayout>
   );
 }

@@ -1,0 +1,28 @@
+{
+  "standard": "M2-UDIS v1.0",
+  "projectId": "M2-PRJ-M2CC-WEB",
+  "softwareId": "M2-SW-M2CC-WEB",
+  "organizationId": "M2-ORG-001",
+  "name": "M2 Creative & Consulting Website",
+  "slug": "m2creative-website",
+  "version": "2.1.0",
+  "status": "ACTIVE",
+  "canonicalUrl": "https://m2creativeconsultancy.com",
+  "deploymentUrls": [
+    "https://m2creativeconsultancy.com",
+    "https://m2creative-website.vercel.app"
+  ],
+  "repository": "https://github.com/m2creativeplus/m2creative-website",
+  "rights": {
+    "copyrightOwner": "M2 Creative & Consulting",
+    "copyrightStartYear": 2015,
+    "license": "Proprietary"
+  },
+  "discovery": {
+    "indexable": true,
+    "structuredData": true,
+    "sitemap": true,
+    "robots": true,
+    "openGraph": true
+  }
+}

@@ -22,7 +22,8 @@ const AREAS_OF_INTEREST = [
 ];
 
 export default function ContactContent() {
-  const [formState, setFormState] = useState<"idle" | "preparing" | "prepared">("idle");
+  const [formState, setFormState] = useState<"idle" | "submitting" | "submitted">("idle");
+  const [inquiryId, setInquiryId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: "",
@@ -34,33 +35,47 @@ export default function ContactContent() {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormState("preparing");
+    setFormState("submitting");
     setError(null);
 
-    const subject = encodeURIComponent(`[M2 Inquiry] ${formData.interest} — ${formData.organization || formData.name}`);
-    const body = encodeURIComponent(
-      `Full Name: ${formData.name}\nOrganization: ${formData.organization}\nEmail: ${formData.email}\nPhone / WhatsApp: ${formData.phone}\nCountry / Location: ${formData.country}\nArea of Interest: ${formData.interest}\n\nMessage:\n${formData.message}`
-    );
-    const mailWindow = window.open(
-      `mailto:${siteConfig.email}?subject=${subject}&body=${body}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json();
 
-    if (!mailWindow) {
+      if (!response.ok || !data.ok) {
+        setFormState("idle");
+        setError(
+          data.error ||
+            `Unable to submit inquiry right now. You may email us directly at ${siteConfig.email}.`
+        );
+        return;
+      }
+
+      setInquiryId(data.inquiryId || null);
+      setFormData({
+        name: "",
+        organization: "",
+        email: "",
+        phone: "",
+        country: "",
+        interest: "",
+        message: "",
+      });
+      setFormState("submitted");
+    } catch {
       setFormState("idle");
-      setError(`Your email app could not be opened. Please email us directly at ${siteConfig.email}`);
-      return;
+      setError(`Network error submitting inquiry. Please email ${siteConfig.email} directly.`);
     }
-
-    setFormData({ name: "", organization: "", email: "", phone: "", country: "", interest: "", message: "" });
-    setFormState("prepared");
   };
 
   const inputClasses =
-    "w-full px-4 py-3 bg-m2-void border border-m2-border/50 rounded-lg text-m2-text text-sm focus:outline-none focus:border-m2-gold/50 focus:ring-1 focus:ring-m2-gold/20 transition-all placeholder:text-m2-text-muted/50";
+    "w-full px-4 py-3 bg-[#141417] border border-white/15 text-white text-sm focus:outline-none focus:border-[#C9A84C] focus:ring-1 focus:ring-[#C9A84C]/30 transition-all placeholder:text-white/35";
 
   return (
     <>
@@ -176,8 +191,8 @@ export default function ContactContent() {
                 viewport={{ once: true }}
                 className="lg:col-span-2"
               >
-                {formState === "prepared" ? (
-                  <div className="glass p-12 text-center" role="status" aria-live="polite">
+                {formState === "submitted" ? (
+                  <div className="glass p-12 text-center border border-[#C9A84C]/30" role="status" aria-live="polite">
                     <motion.div
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
@@ -185,16 +200,27 @@ export default function ContactContent() {
                     >
                       <CheckCircle2
                         size={64}
-                        className="text-m2-success mx-auto mb-6"
+                        className="text-emerald-400 mx-auto mb-6"
                       />
                     </motion.div>
-                    <h3 className="font-heading text-2xl font-bold text-m2-text mb-3">
-                      Email Draft Prepared
+                    <h3 className="font-heading text-2xl font-bold text-white mb-3">
+                      Inquiry Received
                     </h3>
-                    <p className="text-m2-text-muted">
-                      Your email app should now contain a pre-filled inquiry. Review
-                      it and press send. We will respond as soon as practical.
+                    {inquiryId && (
+                      <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#C9A84C] mb-3">
+                        Reference ID: {inquiryId}
+                      </p>
+                    )}
+                    <p className="text-white/65 max-w-md mx-auto mb-6">
+                      Thank you for reaching out to M2 Creative & Consulting. Your message has been logged for review, and our team will respond directly.
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => setFormState("idle")}
+                      className="px-5 py-2.5 border border-white/20 text-xs font-mono uppercase tracking-[0.16em] text-white/80 hover:border-[#C9A84C] hover:text-white transition-colors"
+                    >
+                      Send Another Inquiry
+                    </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="glass p-8 lg:p-10">
@@ -316,17 +342,17 @@ export default function ContactContent() {
 
                     <button
                       type="submit"
-                      disabled={formState === "preparing"}
-                      className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-m2-gold text-m2-void font-semibold rounded-xl hover:bg-m2-gold-dark transition-all hover:shadow-lg hover:shadow-m2-gold/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                      disabled={formState === "submitting"}
+                      className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-[#C9A84C] text-[#09090b] font-bold uppercase tracking-[0.16em] text-xs hover:bg-[#e2b65d] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      {formState === "preparing" ? (
+                      {formState === "submitting" ? (
                         <>
-                          <div className="w-5 h-5 border-2 border-m2-void/30 border-t-m2-void rounded-full animate-spin" />
-                          Preparing...
+                          <div className="w-4 h-4 border-2 border-[#09090b]/30 border-t-[#09090b] rounded-full animate-spin" />
+                          Submitting...
                         </>
                       ) : (
                         <>
-                          <Send size={18} />
+                          <Send size={16} />
                           Submit Inquiry
                         </>
                       )}
