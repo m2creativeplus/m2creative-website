@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { authOptions } from "@/lib/auth";
 
 interface InquiryRecord {
   inquiryId: string;
@@ -16,6 +17,24 @@ interface InquiryRecord {
   forwarded: boolean;
 }
 
+const RATE_LIMIT_MAX = 5;
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const contactHits = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const entry = contactHits.get(ip);
+  if (!entry || now > entry.resetAt) {
+    contactHits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return true;
+  }
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return false;
+  }
+  entry.count += 1;
+  return true;
+}
+
 function getInquiryLogPath(): string {
   const custom = process.env.M2_INQUIRY_LOG_PATH;
   if (custom) return custom;
@@ -23,56 +42,66 @@ function getInquiryLogPath(): string {
 }
 
 async function appendInquiry(record: InquiryRecord): Promise<boolean> {
-  const candidates = [getInquiryLogPath(), "/tmp/m2_inquiries.jsonl"];
-  for (const target of candidates) {
-    try {
-      await fs.mkdir(path.dirname(target), { recursive: true });
-      await fs.appendFile(target, `${JSON.stringify(record)}\n`, "utf8");
-      return true;
-    } catch {
-      // Try next fallback location
-    }
+  // Never write PII into world-accessible /tmp; persist only to configured path or local .data/.
+  const target = getInquiryLogPath();
+  try {
+    await fs.mkdir(path.dirname(target), { recursive: true, mode: 0o700 });
+    await fs.appendFile(target, `${JSON.stringify(record)}\n`, { encoding: "utf8", mode: 0o600 });
+    return true;
+  } catch {
+    return false;
   }
-  return false;
 }
 
 export async function GET() {
-  const session = await getServerSession();
+  const session = await getServerSession(authOptions);
   if (!session) {
-    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401, headers: { "Cache-Control": "no-store" } }
+    );
   }
 
-  const candidates = [getInquiryLogPath(), "/tmp/m2_inquiries.jsonl"];
-  for (const target of candidates) {
-    try {
-      const raw = await fs.readFile(target, "utf8");
-      const items = raw
-        .split("\n")
-        .filter(Boolean)
-        .map((line) => JSON.parse(line) as InquiryRecord)
-        .reverse()
-        .slice(0, 50);
-      return NextResponse.json({ ok: true, inquiries: items });
-    } catch {
-      // Try next fallback
-    }
+  try {
+    const raw = await fs.readFile(getInquiryLogPath(), "utf8");
+    const items = raw
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line) as InquiryRecord)
+      .reverse()
+      .slice(0, 50);
+    return NextResponse.json(
+      { ok: true, inquiries: items },
+      { headers: { "Cache-Control": "no-store" } }
+    );
+  } catch {
+    return NextResponse.json(
+      { ok: true, inquiries: [] },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   }
-
-  return NextResponse.json({ ok: true, inquiries: [] });
 }
 
 export async function POST(req: NextRequest) {
+  const clientIp = (req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown").trim() || "unknown";
+  if (!checkRateLimit(clientIp)) {
+    return NextResponse.json(
+      { ok: false, error: "Too many submissions. Please wait a few minutes and try again." },
+      { status: 429 }
+    );
+  }
+
   try {
     const body = await req.json();
-    const firstName = String(body.firstName || "").trim();
-    const lastName = String(body.lastName || "").trim();
-    const fullName = String(body.name || `${firstName} ${lastName}`).trim();
-    const organization = String(body.organization || "").trim();
-    const email = String(body.email || "").trim();
-    const phone = String(body.phone || "").trim();
-    const country = String(body.country || "").trim();
-    const subject = String(body.interest || body.subject || "General Inquiry").trim();
-    const message = String(body.message || "").trim();
+    const firstName = String(body.firstName || "").trim().slice(0, 100);
+    const lastName = String(body.lastName || "").trim().slice(0, 100);
+    const fullName = String(body.name || `${firstName} ${lastName}`).trim().slice(0, 200);
+    const organization = String(body.organization || "").trim().slice(0, 200);
+    const email = String(body.email || "").trim().slice(0, 254);
+    const phone = String(body.phone || "").trim().slice(0, 40);
+    const country = String(body.country || "").trim().slice(0, 100);
+    const subject = String(body.interest || body.subject || "General Inquiry").trim().slice(0, 150);
+    const message = String(body.message || "").trim().slice(0, 5000);
 
     if (!fullName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 10) {
       return NextResponse.json(
@@ -105,6 +134,7 @@ export async function POST(req: NextRequest) {
             message,
             receivedAt,
           }),
+          signal: AbortSignal.timeout(5000),
         });
         forwarded = res.ok;
       } catch {
@@ -124,6 +154,17 @@ export async function POST(req: NextRequest) {
       receivedAt,
       forwarded,
     });
+
+    // Fail loudly rather than silently dropping a lead.
+    if (!forwarded && !stored) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: "We could not record your inquiry right now. Please email consulting@m2creativeconsultancy.com directly.",
+        },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json({
       ok: true,

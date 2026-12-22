@@ -2,13 +2,14 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import MainLayout from "@/components/layout/MainLayout";
+import { authOptions } from "@/lib/auth";
 import { companyInfo } from "@/lib/company";
 import { coreStaticRoutes, routeGroups, specialPages } from "@/lib/routes";
 import { editorialArticles } from "@/lib/editorial";
 import { isSanityConfigured } from "@/sanity/env";
 
 export default async function AdminDashboard() {
-  const session = await getServerSession();
+  const session = await getServerSession(authOptions);
   if (!session) {
     redirect("/login");
   }

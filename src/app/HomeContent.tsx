@@ -79,11 +79,11 @@ export default function HomeContent() {
                 </p>
 
                 <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <Link href="/what-we-do" className="inline-flex items-center gap-2 bg-[#b78327] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[#09090b] shadow-lg shadow-[#b78327]/20 hover:bg-[#e2b65d] transition-all">
-                    Explore What We Do <ArrowUpRight size={15} />
-                  </Link>
-                  <Link href="/contact" className="inline-flex items-center gap-2 border border-white/20 bg-white/5 backdrop-blur-sm px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white/80 hover:border-white/50 hover:text-white transition-all">
+                  <Link href="/contact" className="inline-flex items-center gap-2 bg-[#b78327] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-[#09090b] shadow-lg shadow-[#b78327]/20 hover:bg-[#e2b65d] transition-all">
                     Discuss a Project <ArrowUpRight size={15} />
+                  </Link>
+                  <Link href="/what-we-do" className="inline-flex items-center gap-2 border border-white/20 bg-white/5 backdrop-blur-sm px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white/80 hover:border-white/50 hover:text-white transition-all">
+                    Explore What We Do <ArrowUpRight size={15} />
                   </Link>
                 </div>
 
